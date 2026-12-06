@@ -44,7 +44,7 @@ const GUI_PROJECTS = [
   },
   {
     id: "expense-tracker",
-    title: "Expense Tracker",
+    title: "Multi-Tenant Personal Finance & Forecasting Platform",
     category: "Full-Stack Web Application",
     description:
       "A full-stack expense management application that enables users to track income and expenses, manage budgets, monitor recurring transactions and subscriptions, and analyze financial activity through interactive reports.",
