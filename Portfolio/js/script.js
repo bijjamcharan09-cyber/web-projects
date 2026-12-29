@@ -1,14 +1,14 @@
 /**
  * Bijjam Charan Kumar Reddy - Portfolio Script
  * Vanilla JavaScript (No frameworks, No dependencies)
- * Handles configurable GUI projects, navigation, theme toggle, typewriter effect,
- * project search/filter, demo code & details dialogs, scroll animations, and contact form validation.
+ * Handles configurable GUI projects, cinema opening titles, scroll progress & chapters,
+ * auto-compacting header, custom fine-pointer cursor, navigation drawer, Ctrl+K command palette,
+ * skill universe tabs, originals snap rail/grid toggle, grounded portfolio assistant,
+ * preserved CLI demo code modal, and contact form validation.
  */
 
 // ============================================================================
 // Configurable GUI Projects Metadata (Single Source of Truth)
-// Set `demoUrl` to each project's live deployment URL (e.g. "https://...")
-// to enable direct external Live Demo navigation in a new tab.
 // ============================================================================
 const GUI_PROJECTS = [
   {
@@ -44,7 +44,7 @@ const GUI_PROJECTS = [
   },
   {
     id: "expense-tracker",
-    title: "Multi-Tenant Personal Finance & Forecasting Platform",
+    title: "Expense Tracker",
     category: "Full-Stack Web Application",
     description:
       "A full-stack expense management application that enables users to track income and expenses, manage budgets, monitor recurring transactions and subscriptions, and analyze financial activity through interactive reports.",
@@ -110,21 +110,21 @@ const GUI_PROJECTS = [
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
 
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   // ==========================================================================
-  // 1. Theme Management (Dark / Light)
+  // 1. Theme Management (Cinema Dark Default with Optional Light Mode)
   // ==========================================================================
   const THEME_STORAGE_KEY = "bckr_portfolio_theme";
   const themeToggleBtn = document.getElementById("themeToggleBtn");
   const htmlRoot = document.documentElement;
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
-  // Determine initial theme: localStorage -> prefers-color-scheme -> dark default
   function getPreferredTheme() {
     const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
     if (savedTheme === "light" || savedTheme === "dark") {
       return savedTheme;
-    }
-    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
-      return "light";
     }
     return "dark";
   }
@@ -132,6 +132,9 @@ document.addEventListener("DOMContentLoaded", () => {
   function applyTheme(theme) {
     htmlRoot.setAttribute("data-theme", theme);
     localStorage.setItem(THEME_STORAGE_KEY, theme);
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute("content", theme === "dark" ? "#07070a" : "#f4f1ec");
+    }
     if (themeToggleBtn) {
       const isDark = theme === "dark";
       themeToggleBtn.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
@@ -139,113 +142,313 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Initialize theme
   applyTheme(getPreferredTheme());
 
-  // Listen for toggle clicks
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener("click", () => {
       const currentTheme = htmlRoot.getAttribute("data-theme") || "dark";
-      const nextTheme = currentTheme === "dark" ? "light" : "dark";
-      applyTheme(nextTheme);
+      applyTheme(currentTheme === "dark" ? "light" : "dark");
     });
   }
 
-  // Listen for OS color scheme changes if user hasn't explicitly set preference
-  if (window.matchMedia) {
-    window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", (e) => {
-      if (!localStorage.getItem(THEME_STORAGE_KEY)) {
-        applyTheme(e.matches ? "light" : "dark");
+  // ==========================================================================
+  // 2. Cinema Opening Titles Intro & Replay
+  // ==========================================================================
+  const INTRO_SESSION_KEY = "bckr_intro_seen";
+  const openingIntro = document.getElementById("openingIntro");
+  const skipIntroBtn = document.getElementById("skipIntroBtn");
+  const playIntroBtn = document.getElementById("playIntroBtn");
+  const replayIntroBtn = document.getElementById("replayIntroBtn");
+  let introTimerId = null;
+
+  function dismissOpeningIntro() {
+    if (!openingIntro) return;
+    if (introTimerId) {
+      clearTimeout(introTimerId);
+      introTimerId = null;
+    }
+    openingIntro.classList.remove("is-playing");
+    openingIntro.hidden = true;
+    document.body.style.overflow = "";
+    try {
+      sessionStorage.setItem(INTRO_SESSION_KEY, "1");
+    } catch (_) {}
+  }
+
+  function startOpeningIntro(forceReplay = false) {
+    if (!openingIntro) return;
+    if (!forceReplay && prefersReducedMotion) return;
+
+    openingIntro.hidden = false;
+    openingIntro.classList.remove("is-playing");
+    void openingIntro.offsetWidth;
+    openingIntro.classList.add("is-playing");
+    document.body.style.overflow = "hidden";
+
+    if (skipIntroBtn) {
+      skipIntroBtn.focus({ preventScroll: true });
+    }
+
+    if (introTimerId) clearTimeout(introTimerId);
+    introTimerId = setTimeout(dismissOpeningIntro, prefersReducedMotion ? 700 : 1750);
+  }
+
+  if (skipIntroBtn) {
+    skipIntroBtn.addEventListener("click", dismissOpeningIntro);
+  }
+
+  if (openingIntro) {
+    openingIntro.addEventListener("click", (e) => {
+      if (e.target === openingIntro || e.target.classList.contains("opening-intro-backdrop")) {
+        dismissOpeningIntro();
       }
     });
   }
 
+  if (playIntroBtn) {
+    playIntroBtn.addEventListener("click", () => startOpeningIntro(true));
+  }
+
+  if (replayIntroBtn) {
+    replayIntroBtn.addEventListener("click", () => startOpeningIntro(true));
+  }
+
+  let alreadySeenIntro = false;
+  try {
+    alreadySeenIntro = sessionStorage.getItem(INTRO_SESSION_KEY) === "1";
+  } catch (_) {}
+
+  if (!alreadySeenIntro && !prefersReducedMotion) {
+    startOpeningIntro(false);
+  }
+
   // ==========================================================================
-  // 2. Responsive Navigation & Smooth Scrolling
+  // 3. Scroll Progress, Auto-Hiding Header, Scrollspy & Chapter Meters
   // ==========================================================================
-  const mobileNavToggle = document.getElementById("mobileNavToggle");
-  const mainNavMenu = document.getElementById("mainNavMenu");
+  const siteHeader = document.getElementById("siteHeader");
+  const scrollProgressBar = document.getElementById("scrollProgressBar");
   const navLinks = document.querySelectorAll(".nav-link");
+  const drawerLinks = document.querySelectorAll("[data-drawer-link]");
+  const trackedSections = document.querySelectorAll("main section[id]");
+  const chapterPctEls = document.querySelectorAll("[data-chapter-pct]");
+  const supportsScrollTimeline =
+    typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("animation-timeline: scroll()");
 
-  function closeMobileMenu() {
-    if (mainNavMenu && mobileNavToggle) {
-      mainNavMenu.classList.remove("open");
-      mobileNavToggle.setAttribute("aria-expanded", "false");
+  let lastScrollY = window.scrollY;
+
+  function updateScrollDrivenUI() {
+    const scrollY = window.scrollY;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const overallRatio = Math.min(1, Math.max(0, scrollY / maxScroll));
+
+    if (!supportsScrollTimeline && scrollProgressBar) {
+      scrollProgressBar.style.transform = `scaleX(${overallRatio})`;
     }
-  }
 
-  function toggleMobileMenu() {
-    if (mainNavMenu && mobileNavToggle) {
-      const isOpen = mainNavMenu.classList.contains("open");
-      if (isOpen) {
-        closeMobileMenu();
-      } else {
-        mainNavMenu.classList.add("open");
-        mobileNavToggle.setAttribute("aria-expanded", "true");
+    if (siteHeader) {
+      siteHeader.classList.toggle("is-compact", scrollY > 40);
+      const anyModalOpen = Boolean(document.querySelector("dialog[open]")) ||
+        (openingIntro && !openingIntro.hidden);
+      const headerHasFocus = siteHeader.contains(document.activeElement);
+
+      if (!anyModalOpen && !headerHasFocus && scrollY > 150 && scrollY - lastScrollY > 10) {
+        siteHeader.classList.add("is-hidden");
+      } else if (scrollY - lastScrollY < -6 || scrollY <= 80) {
+        siteHeader.classList.remove("is-hidden");
       }
     }
+
+    // Update Explore Chapters progress indicators per target section
+    chapterPctEls.forEach((pctEl) => {
+      const targetId = pctEl.getAttribute("data-chapter-pct");
+      const sectionEl = targetId ? document.getElementById(targetId) : null;
+      const fillEl = document.querySelector(`[data-chapter-fill="${targetId}"]`);
+      if (!sectionEl) return;
+
+      const rect = sectionEl.getBoundingClientRect();
+      const totalTravel = Math.max(1, rect.height + window.innerHeight * 0.45);
+      const progressed = window.innerHeight * 0.75 - rect.top;
+      const pct = Math.round(Math.min(100, Math.max(0, (progressed / totalTravel) * 100)));
+
+      pctEl.textContent = `${pct}%`;
+      if (fillEl) {
+        fillEl.style.width = `${pct}%`;
+      }
+    });
+
+    lastScrollY = scrollY;
   }
 
-  if (mobileNavToggle) {
-    mobileNavToggle.addEventListener("click", toggleMobileMenu);
+  window.addEventListener("scroll", updateScrollDrivenUI, { passive: true });
+  updateScrollDrivenUI();
+
+  // Scrollspy (IntersectionObserver fallback synced with aria-current)
+  function setActiveSectionLink(sectionId) {
+    navLinks.forEach((link) => {
+      const isMatch = link.getAttribute("href") === `#${sectionId}`;
+      link.classList.toggle("active", isMatch);
+      link.setAttribute("aria-current", isMatch ? "true" : "false");
+    });
+    drawerLinks.forEach((link) => {
+      const isMatch = link.getAttribute("href") === `#${sectionId}`;
+      link.classList.toggle("active", isMatch);
+    });
   }
 
-  // Close mobile menu on link click and smooth scroll
-  navLinks.forEach((link) => {
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute("id");
+          if (id) setActiveSectionLink(id);
+        }
+      });
+    },
+    { root: null, rootMargin: "-25% 0px -60% 0px", threshold: 0 }
+  );
+
+  trackedSections.forEach((sec) => sectionObserver.observe(sec));
+
+  // Smooth scrolling for nav & chapter anchors
+  document.querySelectorAll('.nav-link, .chapter-card, .outro-actions a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (e) => {
-      closeMobileMenu();
       const targetId = link.getAttribute("href");
       if (targetId && targetId.startsWith("#")) {
         const targetElement = document.querySelector(targetId);
         if (targetElement) {
           e.preventDefault();
-          targetElement.scrollIntoView({ behavior: "smooth" });
+          targetElement.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
           history.pushState(null, "", targetId);
         }
       }
     });
   });
 
-  // Close mobile menu when clicking outside
-  document.addEventListener("click", (e) => {
-    if (
-      mainNavMenu &&
-      mobileNavToggle &&
-      mainNavMenu.classList.contains("open") &&
-      !mainNavMenu.contains(e.target) &&
-      !mobileNavToggle.contains(e.target)
-    ) {
-      closeMobileMenu();
+  // ==========================================================================
+  // 4. Full-Screen Cinema Navigation Drawer (<dialog>)
+  // ==========================================================================
+  const navDrawerDialog = document.getElementById("navDrawerDialog");
+  const mobileNavToggle = document.getElementById("mobileNavToggle");
+  const navDrawerCloseBtn = document.getElementById("navDrawerCloseBtn");
+  const drawerOpenCmdBtn = document.getElementById("drawerOpenCmdBtn");
+
+  function openNavDrawer() {
+    if (!navDrawerDialog) return;
+    if (typeof navDrawerDialog.showModal === "function") {
+      navDrawerDialog.showModal();
+    } else {
+      navDrawerDialog.setAttribute("open", "");
     }
-  });
+    if (mobileNavToggle) mobileNavToggle.setAttribute("aria-expanded", "true");
+  }
 
-  // Active section highlighting on scroll
-  const sections = document.querySelectorAll("section[id]");
-  const observerOptions = {
-    root: null,
-    rootMargin: "-25% 0px -65% 0px",
-    threshold: 0
-  };
+  function closeNavDrawer() {
+    if (!navDrawerDialog) return;
+    if (typeof navDrawerDialog.close === "function" && navDrawerDialog.open) {
+      navDrawerDialog.close();
+    } else {
+      navDrawerDialog.removeAttribute("open");
+    }
+    if (mobileNavToggle) mobileNavToggle.setAttribute("aria-expanded", "false");
+  }
 
-  const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const currentId = entry.target.getAttribute("id");
-        navLinks.forEach((link) => {
-          if (link.getAttribute("href") === `#${currentId}`) {
-            link.classList.add("active");
-          } else {
-            link.classList.remove("active");
-          }
-        });
+  if (mobileNavToggle) {
+    mobileNavToggle.addEventListener("click", openNavDrawer);
+  }
+
+  if (navDrawerCloseBtn) {
+    navDrawerCloseBtn.addEventListener("click", closeNavDrawer);
+  }
+
+  if (navDrawerDialog) {
+    navDrawerDialog.addEventListener("close", () => {
+      if (mobileNavToggle) mobileNavToggle.setAttribute("aria-expanded", "false");
+    });
+
+    navDrawerDialog.addEventListener("click", (e) => {
+      if (e.target === navDrawerDialog) closeNavDrawer();
+    });
+  }
+
+  drawerLinks.forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const targetId = link.getAttribute("href");
+      closeNavDrawer();
+      if (targetId && targetId.startsWith("#")) {
+        const targetEl = document.querySelector(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          targetEl.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+          history.pushState(null, "", targetId);
+        }
       }
     });
-  }, observerOptions);
-
-  sections.forEach((section) => sectionObserver.observe(section));
+  });
 
   // ==========================================================================
-  // 3. Typing Animation (Hero Role Cycler)
+  // 5. Custom Fine-Pointer Cursor Follower
+  // ==========================================================================
+  const customCursor = document.getElementById("customCursor");
+  const customCursorLabel = document.getElementById("customCursorLabel");
+  const canUseCustomCursor =
+    !prefersReducedMotion &&
+    window.matchMedia &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (customCursor && customCursorLabel && canUseCustomCursor) {
+    let targetX = -100;
+    let targetY = -100;
+    let currentX = -100;
+    let currentY = -100;
+    let rafActive = false;
+
+    function animateCursor() {
+      currentX += (targetX - currentX) * 0.22;
+      currentY += (targetY - currentY) * 0.22;
+      const offset = customCursor.classList.contains("is-active") ? 32 : 12;
+      customCursor.style.transform = `translate3d(${currentX - offset}px, ${currentY - offset}px, 0)`;
+
+      if (Math.abs(targetX - currentX) > 0.2 || Math.abs(targetY - currentY) > 0.2) {
+        requestAnimationFrame(animateCursor);
+      } else {
+        rafActive = false;
+      }
+    }
+
+    document.addEventListener("mousemove", (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      customCursor.classList.add("is-visible");
+
+      const cursorHost = e.target.closest("[data-cursor], .btn-live-demo, .btn-project-details, .btn-view-code");
+      if (cursorHost) {
+        const label =
+          cursorHost.getAttribute("data-cursor") ||
+          (cursorHost.classList.contains("btn-live-demo")
+            ? "OPEN"
+            : cursorHost.classList.contains("btn-view-code")
+              ? "CODE"
+              : "VIEW");
+        customCursorLabel.textContent = label;
+        customCursor.classList.add("is-active");
+      } else {
+        customCursorLabel.textContent = "";
+        customCursor.classList.remove("is-active");
+      }
+
+      if (!rafActive) {
+        rafActive = true;
+        requestAnimationFrame(animateCursor);
+      }
+    });
+
+    document.addEventListener("mouseleave", () => {
+      customCursor.classList.remove("is-visible");
+    });
+  }
+
+  // ==========================================================================
+  // 6. Typing Animation (Hero Role Cycler)
   // ==========================================================================
   const roleTextElement = document.getElementById("heroRoleText");
   const roles = [
@@ -261,6 +464,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function typeRoleEffect() {
     if (!roleTextElement) return;
+    if (prefersReducedMotion) {
+      roleTextElement.textContent = roles[0];
+      return;
+    }
 
     const currentRole = roles[currentRoleIndex];
 
@@ -275,13 +482,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (!isDeleting && charIndex === currentRole.length) {
-      // Pause at full word
       typingSpeed = 2200;
       isDeleting = true;
     } else if (isDeleting && charIndex === 0) {
       isDeleting = false;
       currentRoleIndex = (currentRoleIndex + 1) % roles.length;
-      typingSpeed = 400; // brief pause before next word
+      typingSpeed = 400;
     }
 
     setTimeout(typeRoleEffect, typingSpeed);
@@ -290,7 +496,39 @@ document.addEventListener("DOMContentLoaded", () => {
   typeRoleEffect();
 
   // ==========================================================================
-  // 4. GUI Projects Rendering, Details Dialog & Project Search/Filtering
+  // 7. Skill Universe Category Tabs
+  // ==========================================================================
+  const skillTabBtns = Array.from(document.querySelectorAll(".skill-tab-btn"));
+  const skillGroups = document.querySelectorAll("[data-skill-group]");
+
+  function selectSkillTab(tabBtn) {
+    const filter = tabBtn.getAttribute("data-skill-filter") || "all";
+    skillTabBtns.forEach((btn) => {
+      const isSelected = btn === tabBtn;
+      btn.setAttribute("aria-selected", isSelected ? "true" : "false");
+      btn.classList.toggle("active", isSelected);
+    });
+    skillGroups.forEach((group) => {
+      const groupName = group.getAttribute("data-skill-group");
+      group.classList.toggle("is-hidden", filter !== "all" && groupName !== filter);
+    });
+  }
+
+  skillTabBtns.forEach((btn, idx) => {
+    btn.addEventListener("click", () => selectSkillTab(btn));
+    btn.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const dir = e.key === "ArrowRight" ? 1 : -1;
+        const nextBtn = skillTabBtns[(idx + dir + skillTabBtns.length) % skillTabBtns.length];
+        nextBtn.focus();
+        selectSkillTab(nextBtn);
+      }
+    });
+  });
+
+  // ==========================================================================
+  // 8. GUI Projects Rendering, Details Dialog, Originals Rail & Filtering
   // ==========================================================================
   const projectsGrid = document.getElementById("projectsGrid");
   const detailsDialog = document.getElementById("projectDetailsDialog");
@@ -381,7 +619,8 @@ document.addEventListener("DOMContentLoaded", () => {
       demoLink.href = demoHref;
       demoLink.target = "_blank";
       demoLink.rel = "noopener noreferrer";
-      demoLink.className = "btn btn-primary btn-sm btn-live-demo";
+      demoLink.className = "btn btn-bone btn-sm btn-live-demo";
+      demoLink.setAttribute("data-cursor", "OPEN");
       demoLink.setAttribute("aria-label", `${labelText} — ${project.title} (opens in new tab)`);
       demoLink.title = `Open ${project.title} live demo`;
       demoLink.appendChild(createSvgIcon("external"));
@@ -393,7 +632,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const demoBtn = document.createElement("button");
     demoBtn.type = "button";
-    demoBtn.className = "btn btn-primary btn-sm btn-live-demo btn-live-demo--unconfigured";
+    demoBtn.className = "btn btn-bone btn-sm btn-live-demo btn-live-demo--unconfigured";
     demoBtn.setAttribute("data-project-details", project.id);
     demoBtn.setAttribute("data-focus-demo", "true");
     demoBtn.setAttribute("aria-label", `${labelText} — ${project.title} (demo URL needs configuration)`);
@@ -414,6 +653,7 @@ document.addEventListener("DOMContentLoaded", () => {
     repoLink.target = "_blank";
     repoLink.rel = "noopener noreferrer";
     repoLink.className = "btn btn-secondary btn-sm";
+    repoLink.setAttribute("data-cursor", "REPO");
     repoLink.setAttribute("aria-label", `${labelText} repository for ${project.title} (opens in new tab)`);
     repoLink.title = `View ${project.title} repository on GitHub`;
     repoLink.appendChild(createSvgIcon("github"));
@@ -522,6 +762,7 @@ document.addEventListener("DOMContentLoaded", () => {
     detailsBtn.type = "button";
     detailsBtn.className = "btn btn-outline btn-sm btn-project-details";
     detailsBtn.setAttribute("data-project-details", project.id);
+    detailsBtn.setAttribute("data-cursor", "VIEW");
     detailsBtn.setAttribute("aria-label", `Project Details for ${project.title}`);
     detailsBtn.appendChild(createSvgIcon("details"));
     const detailsSpan = document.createElement("span");
@@ -547,6 +788,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const noResultsEl = document.getElementById("noResultsState");
     const insertAnchor = firstCliCard || noResultsEl || null;
     projectsGrid.insertBefore(fragment, insertAnchor);
+    projectsGrid.scrollTo({ left: 0, behavior: "instant" });
   }
 
   function openProjectDetailsDialog(projectId) {
@@ -665,23 +907,47 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (detailsDialog) {
     detailsDialog.addEventListener("click", (e) => {
-      if (e.target === detailsDialog) {
-        detailsDialog.close();
-      }
+      if (e.target === detailsDialog) detailsDialog.close();
     });
   }
 
   renderGuiProjects();
 
-  // Expose configurable metadata helper so runtime/config checks can inspect or refresh GUI cards
-  window.PortfolioProjects = {
-    guiProjects: GUI_PROJECTS,
-    refresh: () => {
-      renderGuiProjects();
-      updateProjectVisibility();
-    }
-  };
+  // Rail Prev / Next Controls & Rail/Grid Mode Toggle
+  const railPrevBtn = document.getElementById("railPrevBtn");
+  const railNextBtn = document.getElementById("railNextBtn");
+  const viewModeToggleBtn = document.getElementById("viewModeToggleBtn");
 
+  function setProjectsViewMode(isGrid) {
+    if (!projectsGrid || !viewModeToggleBtn) return;
+    projectsGrid.classList.toggle("is-grid", isGrid);
+    projectsGrid.classList.toggle("rail", !isGrid);
+    viewModeToggleBtn.setAttribute("aria-pressed", isGrid ? "true" : "false");
+    viewModeToggleBtn.textContent = isGrid ? "Rail View" : "Grid View";
+    if (railPrevBtn) railPrevBtn.hidden = isGrid;
+    if (railNextBtn) railNextBtn.hidden = isGrid;
+  }
+
+  if (viewModeToggleBtn) {
+    viewModeToggleBtn.addEventListener("click", () => {
+      const currentlyGrid = projectsGrid && projectsGrid.classList.contains("is-grid");
+      setProjectsViewMode(!currentlyGrid);
+    });
+  }
+
+  function scrollProjectsRail(direction) {
+    if (!projectsGrid || projectsGrid.classList.contains("is-grid")) return;
+    const step = Math.min(420, Math.round(projectsGrid.clientWidth * 0.8));
+    projectsGrid.scrollBy({
+      left: direction * step,
+      behavior: prefersReducedMotion ? "auto" : "smooth"
+    });
+  }
+
+  if (railPrevBtn) railPrevBtn.addEventListener("click", () => scrollProjectsRail(-1));
+  if (railNextBtn) railNextBtn.addEventListener("click", () => scrollProjectsRail(1));
+
+  // Search & Filter Controls
   const projectSearchInput = document.getElementById("projectSearchInput");
   const searchClearBtn = document.getElementById("searchClearBtn");
   const filterBtns = document.querySelectorAll(".filter-btn");
@@ -702,10 +968,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const description = (card.getAttribute("data-desc") || "").toLowerCase();
       const searchMeta = (card.getAttribute("data-search-meta") || "").toLowerCase();
 
-      // Check category match
       const matchesFilter = activeFilter === "all" || projectType === activeFilter;
-
-      // Check search match
       const matchesSearch =
         query === "" ||
         title.includes(query) ||
@@ -720,17 +983,15 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // Toggle empty state
     if (noResultsState) {
-      if (visibleCount === 0) {
-        noResultsState.classList.add("visible");
-      } else {
-        noResultsState.classList.remove("visible");
-      }
+      noResultsState.classList.toggle("visible", visibleCount === 0);
+    }
+
+    if (projectsGrid) {
+      projectsGrid.scrollTo({ left: 0, behavior: "instant" });
     }
   }
 
-  // Filter button click handler
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       filterBtns.forEach((b) => b.classList.remove("active"));
@@ -740,22 +1001,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Search input handler
   if (projectSearchInput) {
     projectSearchInput.addEventListener("input", (e) => {
       searchQuery = e.target.value;
       if (searchClearBtn) {
-        if (searchQuery.length > 0) {
-          searchClearBtn.classList.add("visible");
-        } else {
-          searchClearBtn.classList.remove("visible");
-        }
+        searchClearBtn.classList.toggle("visible", searchQuery.length > 0);
       }
       updateProjectVisibility();
     });
   }
 
-  // Clear search button
   if (searchClearBtn) {
     searchClearBtn.addEventListener("click", () => {
       if (projectSearchInput) {
@@ -768,7 +1023,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Reset filters button in empty state
   if (resetFiltersBtn) {
     resetFiltersBtn.addEventListener("click", () => {
       if (projectSearchInput) {
@@ -779,21 +1033,24 @@ document.addEventListener("DOMContentLoaded", () => {
         searchClearBtn.classList.remove("visible");
       }
       filterBtns.forEach((b) => {
-        if (b.getAttribute("data-filter") === "all") {
-          b.classList.add("active");
-        } else {
-          b.classList.remove("active");
-        }
+        b.classList.toggle("active", b.getAttribute("data-filter") === "all");
       });
       activeFilter = "all";
       updateProjectVisibility();
     });
   }
 
+  window.PortfolioProjects = {
+    guiProjects: GUI_PROJECTS,
+    refresh: () => {
+      renderGuiProjects();
+      updateProjectVisibility();
+    }
+  };
+
   // ==========================================================================
-  // 5. Demo Code Preview Modal
+  // 9. Demo Code Preview Modal (Preserved for CLI Projects)
   // ==========================================================================
-  // Representative sample demonstration code for each project
   const sampleProjectsCode = {
     "todo-list": `# =====================================================================
 # Project: To-Do List Application (Command-Line Interface)
@@ -1096,9 +1353,8 @@ if __name__ == "__main__":
 
     codeModalBackdrop.classList.add("open");
     codeModalBackdrop.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden"; // Prevent background scroll
+    document.body.style.overflow = "hidden";
 
-    // Set focus to close button for accessibility
     if (modalCloseBtn) {
       modalCloseBtn.focus();
     }
@@ -1113,18 +1369,16 @@ if __name__ == "__main__":
 
     if (modalCopyBtn) {
       modalCopyBtn.innerHTML = `
-        <svg class="btn-icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
         <span>Copy Code</span>
       `;
     }
 
-    // Restore focus to last active element
     if (lastActiveElement && typeof lastActiveElement.focus === "function") {
       lastActiveElement.focus();
     }
   }
 
-  // Bind View Code buttons
   viewCodeBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const projectId = btn.getAttribute("data-project");
@@ -1132,22 +1386,20 @@ if __name__ == "__main__":
     });
   });
 
-  // Close button click
-  if (modalCloseBtn) {
-    modalCloseBtn.addEventListener("click", closeCodeModal);
-  }
+  if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeCodeModal);
 
-  // Close on backdrop click (outside modal content)
   if (codeModalBackdrop) {
     codeModalBackdrop.addEventListener("click", (e) => {
-      if (e.target === codeModalBackdrop) {
-        closeCodeModal();
-      }
+      if (e.target === codeModalBackdrop) closeCodeModal();
     });
   }
 
-  // Keyboard navigation: Escape key to close modal & Tab loop
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && openingIntro && !openingIntro.hidden) {
+      dismissOpeningIntro();
+      return;
+    }
+
     if (!codeModalBackdrop || !codeModalBackdrop.classList.contains("open")) return;
 
     if (e.key === "Escape") {
@@ -1155,43 +1407,36 @@ if __name__ == "__main__":
       return;
     }
 
-    // Trap focus inside modal
     if (e.key === "Tab") {
-      const focusableElements = codeModalBackdrop.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      const focusableElements = codeModalBackdrop.querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
       if (focusableElements.length === 0) return;
-
       const firstElement = focusableElements[0];
       const lastElement = focusableElements[focusableElements.length - 1];
-
-      if (e.shiftKey) {
-        if (document.activeElement === firstElement) {
-          lastElement.focus();
-          e.preventDefault();
-        }
-      } else {
-        if (document.activeElement === lastElement) {
-          firstElement.focus();
-          e.preventDefault();
-        }
+      if (e.shiftKey && document.activeElement === firstElement) {
+        lastElement.focus();
+        e.preventDefault();
+      } else if (!e.shiftKey && document.activeElement === lastElement) {
+        firstElement.focus();
+        e.preventDefault();
       }
     }
   });
 
-  // Copy Code Button handler with fallback
   if (modalCopyBtn) {
     modalCopyBtn.addEventListener("click", () => {
       if (!currentModalProjectId || !sampleProjectsCode[currentModalProjectId]) return;
-
       const codeToCopy = sampleProjectsCode[currentModalProjectId];
 
       function indicateSuccess() {
         modalCopyBtn.innerHTML = `
-          <svg class="btn-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span>Copied!</span>
         `;
         setTimeout(() => {
           modalCopyBtn.innerHTML = `
-            <svg class="btn-icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
             <span>Copy Code</span>
           `;
         }, 2200);
@@ -1202,27 +1447,17 @@ if __name__ == "__main__":
         textarea.value = text;
         textarea.style.position = "fixed";
         textarea.style.top = "-9999px";
-        textarea.style.left = "-9999px";
         document.body.appendChild(textarea);
         textarea.focus();
         textarea.select();
         try {
-          const successful = document.execCommand("copy");
-          if (successful) {
-            indicateSuccess();
-          } else {
-            alert("Unable to copy code automatically. Please select the text and use Ctrl+C / Cmd+C.");
-          }
-        } catch (err) {
-          alert("Unable to copy code automatically. Please select the text and use Ctrl+C / Cmd+C.");
-        }
+          if (document.execCommand("copy")) indicateSuccess();
+        } catch (_) {}
         document.body.removeChild(textarea);
       }
 
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(codeToCopy)
-          .then(indicateSuccess)
-          .catch(() => fallbackCopyText(codeToCopy));
+        navigator.clipboard.writeText(codeToCopy).then(indicateSuccess).catch(() => fallbackCopyText(codeToCopy));
       } else {
         fallbackCopyText(codeToCopy);
       }
@@ -1230,27 +1465,307 @@ if __name__ == "__main__":
   }
 
   // ==========================================================================
-  // 6. Stats Section Viewport Animation
+  // 10. Command Palette (Ctrl+K / Cmd+K)
+  // ==========================================================================
+  const cmdDialog = document.getElementById("commandPaletteDialog");
+  const cmdTrigger = document.getElementById("cmdPaletteTrigger");
+  const cmdInput = document.getElementById("cmdPaletteInput");
+  const cmdResults = document.getElementById("cmdPaletteResults");
+  const cmdCloseBtn = document.getElementById("cmdCloseBtn");
+
+  const COMMAND_ITEMS = [
+    ...GUI_PROJECTS.map((proj) => ({
+      title: proj.title,
+      kind: "GUI Project",
+      keywords: [proj.title, proj.category, ...proj.techStack].join(" "),
+      run: () => openProjectDetailsDialog(proj.id)
+    })),
+    {
+      title: "To-Do List",
+      kind: "CLI Project",
+      keywords: "cli python todo list tasks code",
+      run: () => openCodeModal("todo-list", cmdTrigger)
+    },
+    {
+      title: "Password Generator",
+      kind: "CLI Project",
+      keywords: "cli python password generator secrets code",
+      run: () => openCodeModal("password-generator", cmdTrigger)
+    },
+    { title: "Home / Feature Spotlight", kind: "Section", keywords: "home hero top", run: () => jumpToSection("#home") },
+    { title: "The Pilot / About Me", kind: "Section", keywords: "about pilot config bio", run: () => jumpToSection("#about") },
+    { title: "Skill Universe", kind: "Section", keywords: "skills python html css js sql", run: () => jumpToSection("#skills") },
+    { title: "Originals / Projects", kind: "Section", keywords: "projects originals", run: () => jumpToSection("#projects") },
+    { title: "Journey & Stats", kind: "Section", keywords: "stats milestones journey", run: () => jumpToSection("#stats") },
+    { title: "Let's Build / Contact", kind: "Section", keywords: "contact email message", run: () => jumpToSection("#contact") },
+    {
+      title: "Replay Opening Titles",
+      kind: "Action",
+      keywords: "intro replay cinema",
+      run: () => startOpeningIntro(true)
+    },
+    {
+      title: "Toggle Dark / Light Theme",
+      kind: "Action",
+      keywords: "theme dark light mode",
+      run: () => {
+        const current = htmlRoot.getAttribute("data-theme") || "dark";
+        applyTheme(current === "dark" ? "light" : "dark");
+      }
+    }
+  ];
+
+  let cmdFiltered = COMMAND_ITEMS.slice();
+  let cmdActiveIndex = 0;
+
+  function jumpToSection(selector) {
+    const el = document.querySelector(selector);
+    if (el) {
+      el.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+      history.pushState(null, "", selector);
+    }
+  }
+
+  function closeCommandPalette() {
+    if (!cmdDialog) return;
+    if (typeof cmdDialog.close === "function" && cmdDialog.open) {
+      cmdDialog.close();
+    } else {
+      cmdDialog.removeAttribute("open");
+    }
+  }
+
+  function renderCommandResults() {
+    if (!cmdResults) return;
+    cmdResults.innerHTML = "";
+
+    if (cmdFiltered.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "cmd-empty";
+      empty.textContent = "No matching projects, sections, or actions found.";
+      cmdResults.appendChild(empty);
+      return;
+    }
+
+    cmdFiltered.forEach((item, index) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `cmd-item${index === cmdActiveIndex ? " is-selected" : ""}`;
+      btn.setAttribute("role", "option");
+      btn.setAttribute("aria-selected", index === cmdActiveIndex ? "true" : "false");
+
+      const titleSpan = document.createElement("span");
+      titleSpan.className = "cmd-item-title";
+      titleSpan.textContent = item.title;
+
+      const kindSpan = document.createElement("span");
+      kindSpan.className = "cmd-item-kind";
+      kindSpan.textContent = item.kind;
+
+      btn.append(titleSpan, kindSpan);
+      btn.addEventListener("click", () => {
+        closeCommandPalette();
+        item.run();
+      });
+      cmdResults.appendChild(btn);
+    });
+  }
+
+  function openCommandPalette() {
+    if (!cmdDialog) return;
+    if (cmdInput) cmdInput.value = "";
+    cmdFiltered = COMMAND_ITEMS.slice();
+    cmdActiveIndex = 0;
+    renderCommandResults();
+    if (typeof cmdDialog.showModal === "function") {
+      cmdDialog.showModal();
+    } else {
+      cmdDialog.setAttribute("open", "");
+    }
+    if (cmdInput) cmdInput.focus();
+  }
+
+  if (cmdTrigger) cmdTrigger.addEventListener("click", openCommandPalette);
+  if (cmdCloseBtn) cmdCloseBtn.addEventListener("click", closeCommandPalette);
+  if (drawerOpenCmdBtn) {
+    drawerOpenCmdBtn.addEventListener("click", () => {
+      closeNavDrawer();
+      openCommandPalette();
+    });
+  }
+
+  if (cmdDialog) {
+    cmdDialog.addEventListener("click", (e) => {
+      if (e.target === cmdDialog) closeCommandPalette();
+    });
+  }
+
+  if (cmdInput) {
+    cmdInput.addEventListener("input", () => {
+      const q = cmdInput.value.trim().toLowerCase();
+      cmdFiltered = q
+        ? COMMAND_ITEMS.filter(
+            (item) =>
+              item.title.toLowerCase().includes(q) ||
+              item.kind.toLowerCase().includes(q) ||
+              item.keywords.toLowerCase().includes(q)
+          )
+        : COMMAND_ITEMS.slice();
+      cmdActiveIndex = 0;
+      renderCommandResults();
+    });
+
+    cmdInput.addEventListener("keydown", (e) => {
+      if (cmdFiltered.length === 0) return;
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        cmdActiveIndex = (cmdActiveIndex + 1) % cmdFiltered.length;
+        renderCommandResults();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        cmdActiveIndex = (cmdActiveIndex - 1 + cmdFiltered.length) % cmdFiltered.length;
+        renderCommandResults();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        const chosen = cmdFiltered[cmdActiveIndex];
+        if (chosen) {
+          closeCommandPalette();
+          chosen.run();
+        }
+      }
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (cmdDialog && cmdDialog.open) {
+        closeCommandPalette();
+      } else {
+        openCommandPalette();
+      }
+    }
+  });
+
+  // ==========================================================================
+  // 11. Floating Ask Portfolio Assistant (Grounded in Existing Portfolio Data)
+  // ==========================================================================
+  const assistantFab = document.getElementById("assistantFab");
+  const assistantDialog = document.getElementById("assistantDialog");
+  const assistantCloseBtn = document.getElementById("assistantCloseBtn");
+  const assistantMessages = document.getElementById("assistantMessages");
+  const assistantForm = document.getElementById("assistantForm");
+  const assistantInput = document.getElementById("assistantInput");
+  const assistantChips = document.querySelectorAll(".assistant-chip");
+
+  function appendAssistantMessage(text, sender) {
+    if (!assistantMessages) return;
+    const msg = document.createElement("div");
+    msg.className = `assistant-msg assistant-msg--${sender}`;
+    msg.textContent = text;
+    assistantMessages.appendChild(msg);
+    assistantMessages.scrollTop = assistantMessages.scrollHeight;
+  }
+
+  function answerPortfolioQuestion(rawQuestion) {
+    const q = rawQuestion.toLowerCase();
+    if (q.includes("paisa") || q.includes("finance") || q.includes("analytics")) {
+      return "PaisaLens is a Personal Finance & Financial Analytics application built with React, TypeScript, Vite, Tailwind CSS, Redux Toolkit, Dexie.js (IndexedDB), Recharts, Flask, and PWA support. Live demo: https://paisa-lens-three.vercel.app";
+    }
+    if (q.includes("expense")) {
+      return "Expense Tracker is a Full-Stack Web Application built with Python, Flask, SQLite, Turso (libSQL), HTML5/CSS3, JavaScript, Matplotlib, OpenPyXL, and pytest. It supports user auth, budgets, recurring transactions, subscriptions, and Excel import/export. Live demo: https://expensetracker-production-93d99c53.up.railway.app";
+    }
+    if (q.includes("student") || q.includes("sms") || q.includes("rbac")) {
+      return "Student Management System (SMS) is an Academic Management & RBAC application built with Python, Flask, MySQL, PyMySQL, HTML5/CSS3, JavaScript, ReportLab, and pytest. Live demo: https://student-management-system-sms-m0fe.onrender.com";
+    }
+    if (q.includes("cli") || q.includes("todo") || q.includes("password")) {
+      return "Charan's CLI tools include To-Do List (priority & task persistence in Python) and Password Generator (cryptographically secure generation & strength checking in Python). Both include interactive Demo Code previews in the Originals section.";
+    }
+    if (q.includes("skill") || q.includes("tech") || q.includes("stack")) {
+      return "Current Skills: Python (Intermediate), HTML5, CSS3, JavaScript, Git, and VS Code. Also exploring: SQL, Pandas, Tkinter, REST APIs, and Linux — alongside React, TypeScript, Flask, MySQL, and Turso used across his projects.";
+    }
+    if (q.includes("contact") || q.includes("email") || q.includes("github") || q.includes("linkedin")) {
+      return "You can reach Bijjam Charan Kumar Reddy at bijjamcharan09@gmail.com, on GitHub (github.com/bijjamcharan09-cyber), or on LinkedIn via the Contact section below.";
+    }
+    if (q.includes("who") || q.includes("charan") || q.includes("about")) {
+      return "Bijjam Charan Kumar Reddy is a second-year engineering student with intermediate Python skills who builds practical full-stack web apps (PaisaLens, Expense Tracker, Student Management System) and Python CLI tools.";
+    }
+    return "Ask me about Bijjam Charan Kumar Reddy, PaisaLens, Expense Tracker, Student Management System, his Python CLI projects (To-Do List & Password Generator), his skills, or how to contact him!";
+  }
+
+  function handleAssistantAsk(question) {
+    const trimmed = question.trim();
+    if (!trimmed) return;
+    appendAssistantMessage(trimmed, "user");
+    appendAssistantMessage(answerPortfolioQuestion(trimmed), "bot");
+  }
+
+  if (assistantMessages && assistantMessages.children.length === 0) {
+    appendAssistantMessage(
+      "Hi! I'm grounded in Charan's portfolio data. Pick a quick prompt above or ask about his projects, skills, or contact info.",
+      "bot"
+    );
+  }
+
+  if (assistantFab && assistantDialog) {
+    assistantFab.addEventListener("click", () => {
+      if (typeof assistantDialog.showModal === "function") {
+        assistantDialog.showModal();
+      } else {
+        assistantDialog.setAttribute("open", "");
+      }
+      if (assistantInput) assistantInput.focus();
+    });
+  }
+
+  if (assistantCloseBtn && assistantDialog) {
+    assistantCloseBtn.addEventListener("click", () => assistantDialog.close());
+  }
+
+  if (assistantDialog) {
+    assistantDialog.addEventListener("click", (e) => {
+      if (e.target === assistantDialog) assistantDialog.close();
+    });
+  }
+
+  assistantChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      handleAssistantAsk(chip.getAttribute("data-ask") || chip.textContent || "");
+    });
+  });
+
+  if (assistantForm && assistantInput) {
+    assistantForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleAssistantAsk(assistantInput.value);
+      assistantInput.value = "";
+    });
+  }
+
+  // ==========================================================================
+  // 12. Stats Section Viewport Animation
   // ==========================================================================
   const statCards = document.querySelectorAll(".stat-card");
   if (statCards.length > 0) {
-    const statsObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry, idx) => {
-        if (entry.isIntersecting) {
-          // Stagger card reveal animations
-          setTimeout(() => {
-            entry.target.classList.add("animate-in");
-          }, idx * 120);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.2 });
+    const statsObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry, idx) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              entry.target.classList.add("animate-in");
+            }, idx * 100);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
 
     statCards.forEach((card) => statsObserver.observe(card));
   }
 
   // ==========================================================================
-  // 7. Contact Form Client-Side Validation & Honest Feedback
+  // 13. Contact Form Client-Side Validation & Honest Feedback
   // ==========================================================================
   const contactForm = document.getElementById("portfolioContactForm");
   const formFeedbackNotice = document.getElementById("formFeedbackNotice");
@@ -1273,17 +1788,15 @@ if __name__ == "__main__":
           errorMsgEl.classList.add("visible");
         }
         return false;
-      } else {
-        input.classList.remove("input-error");
-        if (errorMsgEl) {
-          errorMsgEl.textContent = "";
-          errorMsgEl.classList.remove("visible");
-        }
-        return true;
       }
+      input.classList.remove("input-error");
+      if (errorMsgEl) {
+        errorMsgEl.textContent = "";
+        errorMsgEl.classList.remove("visible");
+      }
+      return true;
     }
 
-    // Live validation on blur
     if (nameInput) {
       nameInput.addEventListener("blur", () => {
         validateField(nameInput, nameInput.value.trim().length >= 2, "nameError", "Please enter at least 2 characters.");
@@ -1317,7 +1830,6 @@ if __name__ == "__main__":
       const isMsgValid = validateField(messageInput, messageInput.value.trim().length >= 10, "messageError", "Message must be at least 10 characters long.");
 
       if (isNameValid && isEmailValid && isSubValid && isMsgValid) {
-        // Construct genuine mailto link with encoded form parameters
         const recipient = "bijjamcharan09@gmail.com";
         const subject = encodeURIComponent(`[Portfolio Contact] ${subjectInput.value.trim()} - from ${nameInput.value.trim()}`);
         const body = encodeURIComponent(
@@ -1325,35 +1837,33 @@ if __name__ == "__main__":
         );
         const mailtoUrl = `mailto:${recipient}?subject=${subject}&body=${body}`;
 
-        // Configure direct open button
         if (emailClientBtn) {
           emailClientBtn.setAttribute("href", mailtoUrl);
         }
 
-        // Show honest notice
         if (formFeedbackNotice) {
           formFeedbackNotice.classList.add("visible");
-          formFeedbackNotice.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          formFeedbackNotice.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "nearest" });
         }
       }
     });
   }
 
   // ==========================================================================
-  // 8. Back to Top Button
+  // 14. Back to Top Button
   // ==========================================================================
   const backToTopBtn = document.getElementById("backToTopBtn");
   if (backToTopBtn) {
-    window.addEventListener("scroll", () => {
-      if (window.scrollY > 350) {
-        backToTopBtn.classList.add("visible");
-      } else {
-        backToTopBtn.classList.remove("visible");
-      }
-    });
+    window.addEventListener(
+      "scroll",
+      () => {
+        backToTopBtn.classList.toggle("visible", window.scrollY > 350);
+      },
+      { passive: true }
+    );
 
     backToTopBtn.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
     });
   }
 });
