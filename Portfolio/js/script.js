@@ -12,37 +12,6 @@
 // ============================================================================
 const GUI_PROJECTS = [
   {
-    id: "paisa-lens",
-    title: "PaisaLens",
-    category: "Personal Finance & Financial Analytics",
-    description:
-      "A personal financial management application designed to help users track transactions, understand spending patterns, manage budgets, and gain meaningful financial insights through data-driven analytics.",
-    architectureSummary:
-      "Built as a local-first Progressive Web App using React, TypeScript, Vite, Tailwind CSS, Redux Toolkit, Dexie.js (IndexedDB), and Recharts, paired with a Python/Flask backend.",
-    highlights: [
-      "Financial transaction management",
-      "Budget and spending analysis",
-      "Financial analytics and reporting",
-      "User-friendly dashboard",
-      "Data-driven financial insights"
-    ],
-    techStack: [
-      "React",
-      "TypeScript",
-      "Vite",
-      "Tailwind CSS",
-      "Redux Toolkit",
-      "Dexie.js (IndexedDB)",
-      "Recharts",
-      "Flask",
-      "PWA"
-    ],
-    repoUrl: "https://github.com/bijjamcharan09-cyber/paisa-lens",
-    demoUrl: "https://paisa-lens-three.vercel.app",
-    demoConfigHint:
-      "Set GUI_PROJECTS[0].demoUrl in js/script.js to your deployed PaisaLens URL to open the live application in a new tab."
-  },
-  {
     id: "expense-tracker",
     title: "Expense Tracker",
     category: "Full-Stack Web Application",
@@ -72,7 +41,7 @@ const GUI_PROJECTS = [
     repoUrl: "https://github.com/bijjamcharan09-cyber/expense_tracker",
     demoUrl: "https://expensetracker-production-93d99c53.up.railway.app",
     demoConfigHint:
-      "Set GUI_PROJECTS[1].demoUrl in js/script.js to your deployed Expense Tracker URL to open the live application in a new tab."
+      "Set GUI_PROJECTS[0].demoUrl in js/script.js to your deployed Expense Tracker URL to open the live application in a new tab."
   },
   {
     id: "student-management-system",
@@ -103,7 +72,7 @@ const GUI_PROJECTS = [
     repoUrl: "https://github.com/bijjamcharan09-cyber/student_web",
     demoUrl: "https://student-management-system-sms-m0fe.onrender.com",
     demoConfigHint:
-      "Set GUI_PROJECTS[2].demoUrl in js/script.js to your deployed Student Management System URL to open the live application in a new tab."
+      "Set GUI_PROJECTS[1].demoUrl in js/script.js to your deployed Student Management System URL to open the live application in a new tab."
   }
 ];
 
@@ -528,9 +497,16 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ==========================================================================
-  // 8. GUI Projects Rendering, Details Dialog, Originals Rail & Filtering
+  // 8. GUI Projects Rendering, Details Dialog, Tiered Grid/Rail & Filtering
   // ==========================================================================
-  const projectsGrid = document.getElementById("projectsGrid");
+  const projectsShowcase = document.getElementById("projectsShowcase");
+  const guiProjectsGrid = document.getElementById("guiProjectsGrid");
+  const cliProjectsGrid = document.getElementById("cliProjectsGrid");
+  const guiProjectsTier = document.getElementById("guiProjectsTier");
+  const cliProjectsTier = document.getElementById("cliProjectsTier");
+  const guiTierCount = document.getElementById("guiTierCount");
+  const cliTierCount = document.getElementById("cliTierCount");
+  const projectsGrid = guiProjectsGrid;
   const detailsDialog = document.getElementById("projectDetailsDialog");
   const detailsCloseBtn = document.getElementById("detailsCloseBtn");
   const detailsDialogBadges = document.getElementById("detailsDialogBadges");
@@ -775,20 +751,17 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function renderGuiProjects() {
-    if (!projectsGrid) return;
+    if (!guiProjectsGrid) return;
 
-    projectsGrid.querySelectorAll(".project-card--gui").forEach((existing) => existing.remove());
+    guiProjectsGrid.querySelectorAll(".project-card--gui").forEach((existing) => existing.remove());
 
     const fragment = document.createDocumentFragment();
     GUI_PROJECTS.forEach((project) => {
       fragment.appendChild(createGuiProjectCard(project));
     });
 
-    const firstCliCard = projectsGrid.querySelector('.project-card[data-type="cli"]');
-    const noResultsEl = document.getElementById("noResultsState");
-    const insertAnchor = firstCliCard || noResultsEl || null;
-    projectsGrid.insertBefore(fragment, insertAnchor);
-    projectsGrid.scrollTo({ left: 0, behavior: "instant" });
+    guiProjectsGrid.appendChild(fragment);
+    guiProjectsGrid.scrollTo({ left: 0, behavior: "instant" });
   }
 
   function openProjectDetailsDialog(projectId) {
@@ -892,8 +865,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  if (projectsGrid) {
-    projectsGrid.addEventListener("click", (e) => {
+  if (projectsShowcase) {
+    projectsShowcase.addEventListener("click", (e) => {
       const trigger = e.target.closest("[data-project-details]");
       if (!trigger) return;
       const projectId = trigger.getAttribute("data-project-details");
@@ -913,39 +886,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderGuiProjects();
 
-  // Rail Prev / Next Controls & Rail/Grid Mode Toggle
-  const railPrevBtn = document.getElementById("railPrevBtn");
-  const railNextBtn = document.getElementById("railNextBtn");
+  // Tier Grid / Rail Mode Toggle
   const viewModeToggleBtn = document.getElementById("viewModeToggleBtn");
+  const allTierGrids = [guiProjectsGrid, cliProjectsGrid].filter(Boolean);
 
   function setProjectsViewMode(isGrid) {
-    if (!projectsGrid || !viewModeToggleBtn) return;
-    projectsGrid.classList.toggle("is-grid", isGrid);
-    projectsGrid.classList.toggle("rail", !isGrid);
+    if (!viewModeToggleBtn) return;
+    allTierGrids.forEach((grid) => {
+      grid.classList.toggle("is-grid", isGrid);
+      grid.classList.toggle("rail", !isGrid);
+      grid.scrollTo({ left: 0, behavior: "instant" });
+    });
     viewModeToggleBtn.setAttribute("aria-pressed", isGrid ? "true" : "false");
     viewModeToggleBtn.textContent = isGrid ? "Rail View" : "Grid View";
-    if (railPrevBtn) railPrevBtn.hidden = isGrid;
-    if (railNextBtn) railNextBtn.hidden = isGrid;
   }
 
   if (viewModeToggleBtn) {
     viewModeToggleBtn.addEventListener("click", () => {
-      const currentlyGrid = projectsGrid && projectsGrid.classList.contains("is-grid");
+      const currentlyGrid = allTierGrids[0] ? allTierGrids[0].classList.contains("is-grid") : true;
       setProjectsViewMode(!currentlyGrid);
     });
   }
-
-  function scrollProjectsRail(direction) {
-    if (!projectsGrid || projectsGrid.classList.contains("is-grid")) return;
-    const step = Math.min(420, Math.round(projectsGrid.clientWidth * 0.8));
-    projectsGrid.scrollBy({
-      left: direction * step,
-      behavior: prefersReducedMotion ? "auto" : "smooth"
-    });
-  }
-
-  if (railPrevBtn) railPrevBtn.addEventListener("click", () => scrollProjectsRail(-1));
-  if (railNextBtn) railNextBtn.addEventListener("click", () => scrollProjectsRail(1));
 
   // Search & Filter Controls
   const projectSearchInput = document.getElementById("projectSearchInput");
@@ -959,6 +920,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function updateProjectVisibility() {
     let visibleCount = 0;
+    let visibleGui = 0;
+    let visibleCli = 0;
     const query = searchQuery.trim().toLowerCase();
     const projectCards = document.querySelectorAll(".project-card");
 
@@ -978,18 +941,33 @@ document.addEventListener("DOMContentLoaded", () => {
       if (matchesFilter && matchesSearch) {
         card.classList.remove("hidden");
         visibleCount++;
+        if (projectType === "gui") visibleGui++;
+        if (projectType === "cli") visibleCli++;
       } else {
         card.classList.add("hidden");
       }
     });
 
+    if (guiProjectsTier) {
+      guiProjectsTier.hidden = visibleGui === 0;
+    }
+    if (cliProjectsTier) {
+      cliProjectsTier.hidden = visibleCli === 0;
+    }
+    if (guiTierCount) {
+      guiTierCount.textContent = `${visibleGui} ${visibleGui === 1 ? "Project" : "Projects"}`;
+    }
+    if (cliTierCount) {
+      cliTierCount.textContent = `${visibleCli} ${visibleCli === 1 ? "Project" : "Projects"}`;
+    }
+
     if (noResultsState) {
       noResultsState.classList.toggle("visible", visibleCount === 0);
     }
 
-    if (projectsGrid) {
-      projectsGrid.scrollTo({ left: 0, behavior: "instant" });
-    }
+    allTierGrids.forEach((grid) => {
+      grid.scrollTo({ left: 0, behavior: "instant" });
+    });
   }
 
   filterBtns.forEach((btn) => {
@@ -1669,28 +1647,25 @@ if __name__ == "__main__":
 
   function answerPortfolioQuestion(rawQuestion) {
     const q = rawQuestion.toLowerCase();
-    if (q.includes("paisa") || q.includes("finance") || q.includes("analytics")) {
-      return "PaisaLens is a Personal Finance & Financial Analytics application built with React, TypeScript, Vite, Tailwind CSS, Redux Toolkit, Dexie.js (IndexedDB), Recharts, Flask, and PWA support. Live demo: https://paisa-lens-three.vercel.app";
-    }
-    if (q.includes("expense")) {
+    if (q.includes("expense") || q.includes("finance") || q.includes("budget")) {
       return "Expense Tracker is a Full-Stack Web Application built with Python, Flask, SQLite, Turso (libSQL), HTML5/CSS3, JavaScript, Matplotlib, OpenPyXL, and pytest. It supports user auth, budgets, recurring transactions, subscriptions, and Excel import/export. Live demo: https://expensetracker-production-93d99c53.up.railway.app";
     }
-    if (q.includes("student") || q.includes("sms") || q.includes("rbac")) {
+    if (q.includes("student") || q.includes("sms") || q.includes("rbac") || q.includes("academic")) {
       return "Student Management System (SMS) is an Academic Management & RBAC application built with Python, Flask, MySQL, PyMySQL, HTML5/CSS3, JavaScript, ReportLab, and pytest. Live demo: https://student-management-system-sms-m0fe.onrender.com";
     }
     if (q.includes("cli") || q.includes("todo") || q.includes("password")) {
       return "Charan's CLI tools include To-Do List (priority & task persistence in Python) and Password Generator (cryptographically secure generation & strength checking in Python). Both include interactive Demo Code previews in the Originals section.";
     }
     if (q.includes("skill") || q.includes("tech") || q.includes("stack")) {
-      return "Current Skills: Python (Intermediate), HTML5, CSS3, JavaScript, Git, and VS Code. Also exploring: SQL, Pandas, Tkinter, REST APIs, and Linux — alongside React, TypeScript, Flask, MySQL, and Turso used across his projects.";
+      return "Current Skills: Python (Intermediate), HTML5, CSS3, JavaScript, Git, and VS Code. Also exploring: SQL, Pandas, Tkinter, REST APIs, and Linux — alongside Flask, MySQL, Turso, Matplotlib, OpenPyXL, and ReportLab used across his projects.";
     }
     if (q.includes("contact") || q.includes("email") || q.includes("github") || q.includes("linkedin")) {
       return "You can reach Bijjam Charan Kumar Reddy at bijjamcharan09@gmail.com, on GitHub (github.com/bijjamcharan09-cyber), or on LinkedIn via the Contact section below.";
     }
     if (q.includes("who") || q.includes("charan") || q.includes("about")) {
-      return "Bijjam Charan Kumar Reddy is a second-year engineering student with intermediate Python skills who builds practical full-stack web apps (PaisaLens, Expense Tracker, Student Management System) and Python CLI tools.";
+      return "Bijjam Charan Kumar Reddy is a second-year engineering student with intermediate Python skills who builds practical full-stack web apps (Expense Tracker, Student Management System) and Python CLI tools (To-Do List, Password Generator).";
     }
-    return "Ask me about Bijjam Charan Kumar Reddy, PaisaLens, Expense Tracker, Student Management System, his Python CLI projects (To-Do List & Password Generator), his skills, or how to contact him!";
+    return "Ask me about Bijjam Charan Kumar Reddy, Expense Tracker, Student Management System, his Python CLI projects (To-Do List & Password Generator), his skills, or how to contact him!";
   }
 
   function handleAssistantAsk(question) {

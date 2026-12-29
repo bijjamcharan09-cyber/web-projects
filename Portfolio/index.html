@@ -152,7 +152,7 @@
           <div class="hero-meta-pills" aria-label="Quick profile highlights">
             <span class="meta-pill">2nd Year Engineering</span>
             <span class="meta-pill">Python &amp; Flask</span>
-            <span class="meta-pill">React &amp; TypeScript</span>
+            <span class="meta-pill">MySQL &amp; SQLite/Turso</span>
             <span class="meta-pill">CLI + GUI Apps</span>
           </div>
 
@@ -193,9 +193,9 @@
               <span>Python 3.15</span>
             </div>
 
-            <!-- Initials Monogram Avatar -->
-            <div class="avatar-img-container">
-              <img src="assets/images/avatar.svg" alt="Bijjam Charan Kumar Reddy avatar monogram" class="avatar-img" width="240" height="240" fetchpriority="high">
+            <!-- Cleaned Portrait Photo -->
+            <div class="avatar-img-container avatar-photo-container">
+              <img src="assets/images/profile.png" alt="Bijjam Charan Kumar Reddy portrait" class="avatar-img avatar-photo-img" width="300" height="375" fetchpriority="high">
             </div>
 
             <!-- Bottom floating chip -->
@@ -248,7 +248,7 @@
               <span class="chapter-pct" data-chapter-pct="projects">0%</span>
             </div>
             <h3 class="chapter-name">Originals</h3>
-            <p class="chapter-desc">PaisaLens, Expense Tracker, SMS &amp; Python CLI tools</p>
+            <p class="chapter-desc">Expense Tracker, Student Management System &amp; Python CLI tools</p>
             <div class="chapter-bar"><span class="chapter-bar-fill" data-chapter-fill="projects"></span></div>
           </a>
 
@@ -452,10 +452,10 @@
             <span class="section-tag">03 // ORIGINALS</span>
           </div>
           <h2 class="section-title">Featured Software &amp; Python Projects</h2>
-          <p class="section-subtitle"><em>Full-stack web applications, personal finance analytics platforms, and practical Python CLI utilities.</em></p>
+          <p class="section-subtitle"><em>Full-stack web applications paired with practical Python command-line utilities.</em></p>
         </div>
 
-        <!-- Filter, Search & Rail Controls -->
+        <!-- Filter, Search & Layout Controls -->
         <div class="projects-controls">
           <search class="search-wrapper">
             <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
@@ -467,111 +467,134 @@
             <!-- Category Filter Buttons -->
             <div class="filter-group" role="tablist" aria-label="Filter projects by interface type">
               <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
-              <button type="button" class="filter-btn" data-filter="cli">CLI Projects</button>
               <button type="button" class="filter-btn" data-filter="gui">GUI Projects</button>
+              <button type="button" class="filter-btn" data-filter="cli">CLI Projects</button>
             </div>
 
-            <!-- Rail / Grid Toggle & Arrows -->
+            <!-- Grid / Rail Layout Toggle -->
             <div class="rail-controls" aria-label="Project layout controls">
-              <button type="button" class="rail-nav-btn" id="railPrevBtn" aria-label="Scroll projects left" title="Previous projects">&#8249;</button>
-              <button type="button" class="rail-nav-btn" id="railNextBtn" aria-label="Scroll projects right" title="Next projects">&#8250;</button>
-              <button type="button" class="btn btn-glass btn-sm view-mode-btn" id="viewModeToggleBtn" aria-pressed="false">Grid View</button>
+              <button type="button" class="btn btn-glass btn-sm view-mode-btn" id="viewModeToggleBtn" aria-pressed="true">Rail View</button>
             </div>
           </div>
         </div>
 
-        <!-- Projects Showcase (Cinema Snap Rail by Default, Expandable to Grid) -->
-        <div class="projects-grid rail" id="projectsGrid">
-          <!-- GUI project cards are rendered from configurable metadata in js/script.js -->
-          <!-- Project 3: To-Do List -->
-          <article class="glass-card project-card" data-type="cli" data-title="To-Do List" data-desc="A command-line application for organizing everyday tasks.">
-            <div class="project-badges">
-              <span class="p-badge badge-cli">CLI</span>
-              <span class="p-badge badge-beginner">Beginner</span>
-              <span class="p-badge badge-python">Python</span>
+        <!-- Rearranged Two-Tier Projects Structure -->
+        <div class="projects-tiers" id="projectsShowcase">
+          <!-- Tier 1: Full-Stack Web Applications (GUI) -->
+          <div class="projects-tier" id="guiProjectsTier" data-tier="gui">
+            <div class="projects-tier-header">
+              <div>
+                <span class="mono-eyebrow">TIER 01 // WEB &amp; DATABASE SYSTEMS</span>
+                <h3 class="projects-tier-title">Full-Stack Applications (GUI)</h3>
+              </div>
+              <span class="projects-tier-count" id="guiTierCount">2 Projects</span>
             </div>
-
-            <h3 class="project-title">To-Do List</h3>
-            <p class="project-desc">A command-line application for organizing everyday tasks.</p>
-
-            <h4 class="project-features-title">Key Features</h4>
-            <ul class="project-features">
-              <li class="feature-bullet">
-                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Add tasks.</span>
-              </li>
-              <li class="feature-bullet">
-                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Mark tasks as completed.</span>
-              </li>
-              <li class="feature-bullet">
-                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Delete tasks.</span>
-              </li>
-              <li class="feature-bullet">
-                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Set task priorities.</span>
-              </li>
-              <li class="feature-bullet">
-                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Save tasks.</span>
-              </li>
-            </ul>
-
-            <div class="project-actions">
-              <button type="button" class="btn btn-outline btn-sm btn-view-code" data-project="todo-list">
-                <svg class="btn-icon" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                <span>View Demo Code</span>
-              </button>
-              <a href="https://github.com/bijjamcharan09-cyber/python_project/blob/main/to_do_list.py" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" title="View repository on GitHub">
-                <svg class="btn-icon" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                <span>GitHub</span>
-              </a>
+            <div class="projects-grid projects-grid--tier is-grid" id="guiProjectsGrid">
+              <!-- GUI project cards are rendered from configurable metadata in js/script.js -->
             </div>
-          </article>
+          </div>
 
-          <!-- Project 4: Password Generator -->
-          <article class="glass-card project-card" data-type="cli" data-title="Password Generator" data-desc="A command-line tool for generating customizable passwords.">
-            <div class="project-badges">
-              <span class="p-badge badge-cli">CLI</span>
-              <span class="p-badge badge-beginner">Beginner</span>
-              <span class="p-badge badge-python">Python</span>
+          <!-- Tier 2: Command-Line Utilities (CLI - Preserved) -->
+          <div class="projects-tier" id="cliProjectsTier" data-tier="cli">
+            <div class="projects-tier-header">
+              <div>
+                <span class="mono-eyebrow">TIER 02 // PYTHON COMMAND-LINE TOOLS</span>
+                <h3 class="projects-tier-title">CLI Utilities</h3>
+              </div>
+              <span class="projects-tier-count" id="cliTierCount">2 Projects</span>
             </div>
+            <div class="projects-grid projects-grid--tier is-grid" id="cliProjectsGrid">
+              <!-- Project 3: To-Do List -->
+              <article class="glass-card project-card" data-type="cli" data-title="To-Do List" data-desc="A command-line application for organizing everyday tasks.">
+                <div class="project-badges">
+                  <span class="p-badge badge-cli">CLI</span>
+                  <span class="p-badge badge-beginner">Beginner</span>
+                  <span class="p-badge badge-python">Python</span>
+                </div>
 
-            <h3 class="project-title">Password Generator</h3>
-            <p class="project-desc">A command-line tool for generating customizable passwords.</p>
+                <h3 class="project-title">To-Do List</h3>
+                <p class="project-desc">A command-line application for organizing everyday tasks.</p>
 
-            <h4 class="project-features-title">Key Features</h4>
-            <ul class="project-features">
-              <li class="feature-bullet">
-                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Choose password length.</span>
-              </li>
-              <li class="feature-bullet">
-                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Select character sets.</span>
-              </li>
-              <li class="feature-bullet">
-                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Check password strength.</span>
-              </li>
-              <li class="feature-bullet">
-                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Copy generated password where supported.</span>
-              </li>
-            </ul>
+                <h4 class="project-features-title">Key Features</h4>
+                <ul class="project-features">
+                  <li class="feature-bullet">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Add tasks.</span>
+                  </li>
+                  <li class="feature-bullet">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Mark tasks as completed.</span>
+                  </li>
+                  <li class="feature-bullet">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Delete tasks.</span>
+                  </li>
+                  <li class="feature-bullet">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Set task priorities.</span>
+                  </li>
+                  <li class="feature-bullet">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Save tasks.</span>
+                  </li>
+                </ul>
 
-            <div class="project-actions">
-              <button type="button" class="btn btn-outline btn-sm btn-view-code" data-project="password-generator">
-                <svg class="btn-icon" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                <span>View Demo Code</span>
-              </button>
-              <a href="https://github.com/bijjamcharan09-cyber/python_lab/tree/master/password_manager" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" title="View repository on GitHub">
-                <svg class="btn-icon" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                <span>GitHub</span>
-              </a>
+                <div class="project-actions">
+                  <button type="button" class="btn btn-outline btn-sm btn-view-code" data-project="todo-list">
+                    <svg class="btn-icon" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    <span>View Demo Code</span>
+                  </button>
+                  <a href="https://github.com/bijjamcharan09-cyber/python_project/blob/main/to_do_list.py" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" title="View repository on GitHub">
+                    <svg class="btn-icon" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Project 4: Password Generator -->
+              <article class="glass-card project-card" data-type="cli" data-title="Password Generator" data-desc="A command-line tool for generating customizable passwords.">
+                <div class="project-badges">
+                  <span class="p-badge badge-cli">CLI</span>
+                  <span class="p-badge badge-beginner">Beginner</span>
+                  <span class="p-badge badge-python">Python</span>
+                </div>
+
+                <h3 class="project-title">Password Generator</h3>
+                <p class="project-desc">A command-line tool for generating customizable passwords.</p>
+
+                <h4 class="project-features-title">Key Features</h4>
+                <ul class="project-features">
+                  <li class="feature-bullet">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Choose password length.</span>
+                  </li>
+                  <li class="feature-bullet">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Select character sets.</span>
+                  </li>
+                  <li class="feature-bullet">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Check password strength.</span>
+                  </li>
+                  <li class="feature-bullet">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Copy generated password where supported.</span>
+                  </li>
+                </ul>
+
+                <div class="project-actions">
+                  <button type="button" class="btn btn-outline btn-sm btn-view-code" data-project="password-generator">
+                    <svg class="btn-icon" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    <span>View Demo Code</span>
+                  </button>
+                  <a href="https://github.com/bijjamcharan09-cyber/python_lab/tree/master/password_manager" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" title="View repository on GitHub">
+                    <svg class="btn-icon" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </article>
             </div>
-          </article>
+          </div>
 
           <!-- Empty State (No matches found) -->
           <div class="glass-card no-results-state" id="noResultsState">
@@ -640,16 +663,16 @@
               <span class="milestone-dot" aria-hidden="true"></span>
               <div class="milestone-content glass-card">
                 <span class="milestone-tag">EPISODE 02 &bull; FULL-STACK &amp; RBAC</span>
-                <h4 class="milestone-title">Database-Backed Web Systems</h4>
-                <p class="milestone-desc">Engineered Student Management System (Flask, MySQL, RBAC, ReportLab PDFs) and Expense Tracker (Flask, SQLite/Turso, Excel pipelines, recurring budgets).</p>
+                <h4 class="milestone-title">Role-Based Academic Management (SMS)</h4>
+                <p class="milestone-desc">Engineered Student Management System with Python, Flask, MySQL, RBAC across Admin/Faculty/Student/Organisation roles, attendance, marks, and ReportLab PDF transcripts.</p>
               </div>
             </li>
             <li class="milestone-item">
               <span class="milestone-dot" aria-hidden="true"></span>
               <div class="milestone-content glass-card">
-                <span class="milestone-tag">EPISODE 03 &bull; MODERN FRONTEND &amp; PWA</span>
-                <h4 class="milestone-title">Local-First Analytics with PaisaLens</h4>
-                <p class="milestone-desc">Developed PaisaLens with React, TypeScript, Vite, Tailwind CSS, Redux Toolkit, Dexie.js (IndexedDB), Recharts, and offline PWA capabilities.</p>
+                <span class="milestone-tag">EPISODE 03 &bull; PERSONAL FINANCE PLATFORM</span>
+                <h4 class="milestone-title">Full-Stack Expense Tracker</h4>
+                <p class="milestone-desc">Developed Expense Tracker with Flask, SQLite &amp; Turso (libSQL), secure authentication, budgets, recurring transactions, subscriptions, Matplotlib reports, and OpenPyXL Excel import/export.</p>
               </div>
             </li>
           </ol>
@@ -743,7 +766,7 @@
               <!-- Subject Input -->
               <div class="form-group">
                 <label for="formSubject" class="form-label mono-label">// Subject</label>
-                <input type="text" id="formSubject" class="form-input" placeholder="e.g. Question about PaisaLens or Expense Tracker" required>
+                <input type="text" id="formSubject" class="form-input" placeholder="e.g. Question about Expense Tracker or SMS" required>
                 <div class="field-error-msg" id="subjectError"></div>
               </div>
 
@@ -940,8 +963,8 @@
 
       <div class="assistant-prompts" aria-label="Suggested questions">
         <button type="button" class="assistant-chip" data-ask="Who is Charan?">Who is Charan?</button>
-        <button type="button" class="assistant-chip" data-ask="Tell me about PaisaLens">PaisaLens</button>
-        <button type="button" class="assistant-chip" data-ask="Tell me about Expense Tracker and SMS">Expense Tracker &amp; SMS</button>
+        <button type="button" class="assistant-chip" data-ask="Tell me about Expense Tracker">Expense Tracker</button>
+        <button type="button" class="assistant-chip" data-ask="Tell me about Student Management System">Student Management</button>
         <button type="button" class="assistant-chip" data-ask="What skills and CLI projects does he have?">Skills &amp; CLI</button>
         <button type="button" class="assistant-chip" data-ask="How to contact him?">Contact</button>
       </div>

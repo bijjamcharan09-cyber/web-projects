@@ -1034,7 +1034,7 @@ ul, ol {
 
 .cinema-poster-card {
   position: relative;
-  width: min(300px, 82vw);
+  width: min(310px, 82vw);
   aspect-ratio: 4 / 5;
   border-radius: var(--radius-lg);
   background: linear-gradient(160deg, var(--color-ink-3), var(--color-ink));
@@ -1043,7 +1043,46 @@ ul, ol {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 0;
+}
+
+.avatar-img-container.avatar-photo-container {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  border: none;
+  box-shadow: none;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(229, 19, 43, 0.22), transparent 62%),
+    linear-gradient(180deg, #15151d 0%, #07070a 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+:root[data-theme="light"] .avatar-img-container.avatar-photo-container {
+  background:
+    radial-gradient(circle at 50% 28%, rgba(200, 16, 38, 0.12), transparent 62%),
+    linear-gradient(180deg, #ebe6de 0%, #dad3c8 100%);
+}
+
+.avatar-img-container.avatar-photo-container::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 28%;
+  background: linear-gradient(180deg, transparent, rgba(7, 7, 10, 0.88));
+  pointer-events: none;
+}
+
+:root[data-theme="light"] .avatar-img-container.avatar-photo-container::after {
+  background: linear-gradient(180deg, transparent, rgba(244, 241, 236, 0.72));
+}
+
+.avatar-img.avatar-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
 }
 
 :root[data-theme="light"] .cinema-poster-card {
@@ -1128,19 +1167,19 @@ ul, ol {
 }
 
 .floating-chip-top {
-  top: 52px;
-  right: -12px;
+  top: 76px;
+  left: -16px;
   border-color: var(--border-crimson);
 }
 
 .floating-chip-bottom {
   bottom: 16px;
-  left: -12px;
+  right: -14px;
 }
 
 @media (max-width: 480px) {
-  .floating-chip-top { right: 8px; }
-  .floating-chip-bottom { left: 8px; }
+  .floating-chip-top { top: 62px; left: 8px; }
+  .floating-chip-bottom { right: 8px; }
 }
 
 /* --------------------------------------------------------------------------
@@ -1628,12 +1667,50 @@ ul, ol {
   background: var(--bg-surface-hover);
 }
 
-.projects-grid {
+#projects {
   counter-reset: project-idx;
+}
+
+.projects-tiers {
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+}
+
+.projects-tier-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.projects-tier-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  margin-top: 4px;
+}
+
+.projects-tier-count {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-crimson-light);
+}
+
+.projects-grid {
   overflow-anchor: none;
 }
 
-/* Default Cinema Snap Rail Mode */
+/* Rail Mode (Toggleable) */
 .projects-grid.rail {
   display: flex;
   flex-wrap: nowrap;
@@ -1643,14 +1720,14 @@ ul, ol {
 }
 
 .projects-grid.rail .project-card {
-  flex: 0 0 clamp(300px, 34vw, 395px);
+  flex: 0 0 clamp(300px, 44vw, 480px);
   scroll-snap-align: start;
 }
 
-/* Expanded Grid Mode */
+/* Default Balanced 2-Column Tier Grid Mode */
 .projects-grid.is-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   overflow-x: visible;
 }
@@ -1659,7 +1736,11 @@ ul, ol {
   flex: initial;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 780px) {
+  .projects-grid.is-grid {
+    grid-template-columns: 1fr;
+  }
+
   .projects-grid.rail .project-card {
     flex: 0 0 86vw;
   }
