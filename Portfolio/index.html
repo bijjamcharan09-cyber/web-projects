@@ -4,17 +4,56 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>Bijjam Charan Kumar Reddy | Student &amp; Python Developer Portfolio</title>
-  <meta name="description" content="Personal portfolio of Bijjam Charan Kumar Reddy, a second-year engineering student with intermediate Python skills developing practical CLI and GUI projects.">
+  <meta name="theme-color" content="#07070a">
+  <title>Bijjam Charan Kumar Reddy | Software &amp; Python Developer Portfolio</title>
+  <meta name="description" content="Personal portfolio of Bijjam Charan Kumar Reddy, a second-year engineering student building full-stack web applications, personal finance analytics tools, and Python CLI utilities.">
   <meta name="author" content="Bijjam Charan Kumar Reddy">
 
   <!-- Favicon / SVG Icon -->
   <link rel="icon" type="image/svg+xml" href="assets/images/avatar.svg">
 
+  <!-- Editorial & Cinema Typography (Graceful system fallbacks when offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+
   <!-- Core Stylesheet -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- Skip Link for Keyboard Accessibility -->
+  <a href="#mainContent" class="skip-link visually-hidden">Skip to main content</a>
+
+  <!-- Top Crimson Scroll Progress Bar -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Custom Pointer Follower (Desktop Fine-Pointer Only) -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <span class="custom-cursor-label" id="customCursorLabel"></span>
+  </div>
+
+  <!-- ========================================================================
+       Opening Titles Overlay (Cinema Intro)
+       ======================================================================== -->
+  <div class="opening-intro" id="openingIntro" role="dialog" aria-modal="true" aria-labelledby="introTitle" hidden>
+    <div class="opening-intro-backdrop" aria-hidden="true"></div>
+    <div class="opening-intro-inner">
+      <div class="intro-progress-bars" aria-hidden="true">
+        <span class="intro-bar"><span class="intro-bar-fill"></span></span>
+        <span class="intro-bar"><span class="intro-bar-fill"></span></span>
+        <span class="intro-bar"><span class="intro-bar-fill"></span></span>
+      </div>
+      <p class="intro-eyebrow">A PORTFOLIO EDITION &bull; 2026</p>
+      <h2 class="intro-title" id="introTitle">BIJJAM CHARAN<br>KUMAR REDDY</h2>
+      <p class="intro-tagline"><em>Building practical web applications &amp; Python tools.</em></p>
+      <button type="button" class="btn btn-glass btn-sm intro-skip-btn" id="skipIntroBtn">
+        <span>SKIP INTRO</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+  </div>
 
   <!-- ========================================================================
        Navigation Bar
@@ -27,21 +66,28 @@
         <span class="brand-text">Charan<span class="brand-dot">.execute</span></span>
       </a>
 
-      <!-- Desktop & Mobile Navigation Links -->
-      <nav class="nav-menu" id="mainNavMenu" aria-label="Main Navigation">
-        <a href="#home" class="nav-link active">Home</a>
+      <!-- Desktop Navigation Links -->
+      <nav class="nav-menu" id="mainNavMenu" aria-label="Sections">
+        <a href="#home" class="nav-link active" aria-current="true">Home</a>
         <a href="#about" class="nav-link">About</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#stats" class="nav-link">Stats</a>
-        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Originals</a>
+        <a href="#stats" class="nav-link">Journey</a>
+        <a href="#contact" class="nav-link">Let's Build</a>
       </nav>
 
-      <!-- Header Actions: Theme Toggle & Mobile Hamburger -->
+      <!-- Header Actions -->
       <div class="header-actions">
+        <!-- Command Palette Shortcut Trigger -->
+        <button type="button" class="cmd-trigger-btn" id="cmdPaletteTrigger" aria-label="Open command palette (Ctrl+K)" title="Search & Quick Jump (Ctrl+K)">
+          <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <span class="cmd-trigger-label">Search</span>
+          <kbd class="cmd-kbd">Ctrl K</kbd>
+        </button>
+
         <!-- Theme Toggle Button -->
         <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark/light theme" title="Toggle theme">
-          <!-- Sun Icon (shown in dark theme to switch to light) -->
-          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -52,15 +98,17 @@
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
-          <!-- Moon Icon (shown in light theme to switch to dark) -->
-          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
 
-        <!-- Mobile Menu Toggle Button -->
-        <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNavMenu">
-          <span class="hamburger-icon">
+        <!-- Primary Header CTA -->
+        <a href="#contact" class="btn btn-crimson btn-sm header-cta">Let's Build</a>
+
+        <!-- Cinema Full-Screen Drawer Menu Toggle -->
+        <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawerDialog">
+          <span class="hamburger-icon" aria-hidden="true">
             <span class="hamburger-line"></span>
             <span class="hamburger-line"></span>
             <span class="hamburger-line"></span>
@@ -70,28 +118,29 @@
     </div>
   </header>
 
-  <main>
+  <main id="mainContent">
     <!-- ======================================================================
-         3. Hero Section
+         Hero Section (Cinema Feature Spotlight)
          ====================================================================== -->
-    <section class="section hero-section" id="home">
+    <section class="section hero-section" id="home" tabindex="-1">
+      <div class="hero-ambient-vignette" aria-hidden="true"></div>
       <div class="container hero-grid">
         <!-- Hero Introduction Content -->
         <div class="hero-content">
           <div class="hero-badge-wrap">
             <span class="hero-badge">
               <span class="hero-pulse-dot" aria-hidden="true"></span>
-              Engineering Student &bull; Python Learner
+              <span>NOW STREAMING &bull; ENGINEERING STUDENT &bull; PYTHON LEARNER</span>
             </span>
           </div>
 
           <h1 class="hero-title">
-            Hi, I'm <br>
-            <span class="gradient-text">Bijjam Charan Kumar Reddy</span>
+            Bijjam Charan<br>
+            <span class="hero-title-accent">Kumar Reddy</span>
           </h1>
 
           <div class="hero-role-wrapper" aria-label="Current focus">
-            <span>Focus:</span>
+            <span class="hero-role-prefix">Focus:</span>
             <span class="hero-role-text" id="heroRoleText">Second-Year Student</span>
             <span class="typing-cursor" aria-hidden="true"></span>
           </div>
@@ -100,41 +149,58 @@
             I'm a second-year student with intermediate Python skills. I build small CLI and GUI projects while learning how to write clearer, more useful code.
           </p>
 
+          <div class="hero-meta-pills" aria-label="Quick profile highlights">
+            <span class="meta-pill">2nd Year Engineering</span>
+            <span class="meta-pill">Python &amp; Flask</span>
+            <span class="meta-pill">React &amp; TypeScript</span>
+            <span class="meta-pill">CLI + GUI Apps</span>
+          </div>
+
           <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">
-              <svg class="btn-icon" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-              <span>View Projects</span>
+            <button type="button" class="btn btn-bone" id="playIntroBtn" data-cursor="PLAY">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              <span>Play Intro</span>
+            </button>
+
+            <a href="#projects" class="btn btn-crimson" data-cursor="VIEW">
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+              <span>View Work</span>
             </a>
 
             <!-- GitHub Repositories Link -->
-            <a href="https://github.com/bijjamcharan09-cyber?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" title="Visit GitHub Repositories">
-              <svg class="btn-icon" viewBox="0 0 24 24">
+            <a href="https://github.com/bijjamcharan09-cyber?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-glass" title="Visit GitHub Repositories" data-cursor="OPEN">
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
               </svg>
-              <span>GitHub Repositories</span>
+              <span>GitHub</span>
+              <span aria-hidden="true">&#8599;</span>
             </a>
           </div>
         </div>
 
-        <!-- Hero Visual Avatar -->
+        <!-- Hero Visual Poster Frame -->
         <div class="hero-visual">
-          <div class="avatar-card">
+          <div class="avatar-card cinema-poster-card">
             <div class="avatar-glow" aria-hidden="true"></div>
+            <div class="poster-frame-meta">
+              <span class="poster-status-dot" aria-hidden="true"></span>
+              <span>NOW &bull; 2ND YEAR</span>
+            </div>
 
             <!-- Top floating chip -->
             <div class="floating-chip floating-chip-top">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
               <span>Python 3.15</span>
             </div>
 
-            <!-- Initials Monogram Avatar (User can replace src with a photo if desired) -->
+            <!-- Initials Monogram Avatar -->
             <div class="avatar-img-container">
-              <img src="assets/images/avatar.svg" alt="Bijjam Charan Kumar Reddy avatar monogram" class="avatar-img" width="240" height="240">
+              <img src="assets/images/avatar.svg" alt="Bijjam Charan Kumar Reddy avatar monogram" class="avatar-img" width="240" height="240" fetchpriority="high">
             </div>
 
             <!-- Bottom floating chip -->
             <div class="floating-chip floating-chip-bottom">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line></svg>
               <span>CLI + GUI</span>
             </div>
           </div>
@@ -143,21 +209,91 @@
     </section>
 
     <!-- ======================================================================
-         5. About Section & Skills
+         Explore Chapters (Quick Navigation Snap Rail)
          ====================================================================== -->
-    <section class="section" id="about">
+    <section class="section chapters-section" id="chapters" aria-label="Explore Chapters">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">About Me</span>
+        <div class="chapters-header-row">
+          <div class="chapters-heading-group">
+            <span class="mono-eyebrow">QUICK NAVIGATION</span>
+            <h2 class="chapters-title">Explore Chapters</h2>
+          </div>
+          <span class="chapters-scroll-hint">Scroll or click to jump &rarr;</span>
+        </div>
+
+        <div class="rail chapters-rail" id="chaptersRail">
+          <a href="#about" class="glass-card chapter-card" data-chapter-target="about" data-cursor="JUMP">
+            <div class="chapter-top">
+              <span class="chapter-num">01</span>
+              <span class="chapter-pct" data-chapter-pct="about">0%</span>
+            </div>
+            <h3 class="chapter-name">The Pilot</h3>
+            <p class="chapter-desc">Background, coding philosophy &amp; runtime config</p>
+            <div class="chapter-bar"><span class="chapter-bar-fill" data-chapter-fill="about"></span></div>
+          </a>
+
+          <a href="#skills" class="glass-card chapter-card" data-chapter-target="skills" data-cursor="JUMP">
+            <div class="chapter-top">
+              <span class="chapter-num">02</span>
+              <span class="chapter-pct" data-chapter-pct="skills">0%</span>
+            </div>
+            <h3 class="chapter-name">Skill Universe</h3>
+            <p class="chapter-desc">Current languages, web tech &amp; exploring tools</p>
+            <div class="chapter-bar"><span class="chapter-bar-fill" data-chapter-fill="skills"></span></div>
+          </a>
+
+          <a href="#projects" class="glass-card chapter-card" data-chapter-target="projects" data-cursor="VIEW">
+            <div class="chapter-top">
+              <span class="chapter-num">03</span>
+              <span class="chapter-pct" data-chapter-pct="projects">0%</span>
+            </div>
+            <h3 class="chapter-name">Originals</h3>
+            <p class="chapter-desc">PaisaLens, Expense Tracker, SMS &amp; Python CLI tools</p>
+            <div class="chapter-bar"><span class="chapter-bar-fill" data-chapter-fill="projects"></span></div>
+          </a>
+
+          <a href="#stats" class="glass-card chapter-card" data-chapter-target="stats" data-cursor="JUMP">
+            <div class="chapter-top">
+              <span class="chapter-num">04</span>
+              <span class="chapter-pct" data-chapter-pct="stats">0%</span>
+            </div>
+            <h3 class="chapter-name">Journey &amp; Stats</h3>
+            <p class="chapter-desc">Key numbers, milestones &amp; engineering growth</p>
+            <div class="chapter-bar"><span class="chapter-bar-fill" data-chapter-fill="stats"></span></div>
+          </a>
+
+          <a href="#contact" class="glass-card chapter-card" data-chapter-target="contact" data-cursor="OPEN">
+            <div class="chapter-top">
+              <span class="chapter-num">05</span>
+              <span class="chapter-pct" data-chapter-pct="contact">0%</span>
+            </div>
+            <h3 class="chapter-name">Let's Build</h3>
+            <p class="chapter-desc">Direct email, GitHub, LinkedIn &amp; contact form</p>
+            <div class="chapter-bar"><span class="chapter-bar-fill" data-chapter-fill="contact"></span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Section 01: About Me (The Pilot)
+         ====================================================================== -->
+    <section class="section" id="about" tabindex="-1">
+      <div class="container">
+        <div class="section-header cinema-section-header">
+          <div class="eyebrow-row">
+            <span class="eyebrow-rule" aria-hidden="true"></span>
+            <span class="section-tag">01 // THE PILOT</span>
+          </div>
           <h2 class="section-title">Developing Skills Through Practice</h2>
-          <p class="section-subtitle">A realistic look at where I am today and what I am currently working to understand.</p>
+          <p class="section-subtitle"><em>A realistic look at where I am today and what I am currently working to understand.</em></p>
         </div>
 
         <div class="about-grid">
           <!-- Student Narrative Card -->
           <article class="glass-card about-card">
             <h3 class="skills-heading">
-              <svg class="skills-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              <svg class="skills-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
               <span>My Background &amp; Focus</span>
             </h3>
 
@@ -165,13 +301,13 @@
               I am a second-year engineering student steadily building my foundation in software development. My primary learning approach revolves around hands-on programming: turning theoretical concepts from my coursework into functional, small-scale computer programs.
             </p>
 
-            <p class="about-p">
-              I enjoy creating command-line tools and desktop graphical interfaces, experimenting with Python libraries, and focusing on writing clearer, structured, and more maintainable code with every iteration.
-            </p>
+            <blockquote class="cinema-quote">
+              "I enjoy creating command-line tools and desktop graphical interfaces, experimenting with Python libraries, and focusing on writing clearer, structured, and more maintainable code with every iteration."
+            </blockquote>
 
             <div class="about-highlights">
               <div class="highlight-item">
-                <svg class="highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <svg class="highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
                 <div>
                   <div class="highlight-text">Practical Coursework Application</div>
                   <div class="highlight-sub">Transforming classroom algorithms and logic into working software.</div>
@@ -179,7 +315,7 @@
               </div>
 
               <div class="highlight-item">
-                <svg class="highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <svg class="highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
                 <div>
                   <div class="highlight-text">Clean Code &amp; Usability</div>
                   <div class="highlight-sub">Focusing on error handling, input validation, and readable naming.</div>
@@ -188,12 +324,59 @@
             </div>
           </article>
 
-          <!-- Skills Card -->
-          <article class="glass-card skills-card">
+          <!-- Terminal Config Card (Existing Data in Screenplay Config Format) -->
+          <article class="glass-card config-card">
+            <div class="config-card-header">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="t-dot t-dot-red"></span>
+                <span class="t-dot t-dot-amber"></span>
+                <span class="t-dot t-dot-green"></span>
+              </div>
+              <span class="config-filename">charan.config.ts</span>
+            </div>
+            <pre class="config-code" role="region" aria-label="Developer configuration summary" tabindex="0"><code><span class="code-keyword">export const</span> <span class="code-def">developer</span> = {
+  <span class="code-class">name</span>: <span class="code-string">"Bijjam Charan Kumar Reddy"</span>,
+  <span class="code-class">status</span>: <span class="code-string">"Second-Year Engineering Student"</span>,
+  <span class="code-class">skillLevel</span>: <span class="code-string">"Intermediate Python"</span>,
+  <span class="code-class">builds</span>: [<span class="code-string">"Full-Stack Web Apps"</span>, <span class="code-string">"GUI"</span>, <span class="code-string">"CLI"</span>],
+  <span class="code-class">principles</span>: [
+    <span class="code-string">"Error handling &amp; validation"</span>,
+    <span class="code-string">"Clean, maintainable architecture"</span>
+  ],
+  <span class="code-class">github</span>: <span class="code-string">"github.com/bijjamcharan09-cyber"</span>,
+  <span class="code-class">email</span>: <span class="code-string">"bijjamcharan09@gmail.com"</span>
+};</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Section 02: Skill Universe (Interactive Category Switcher)
+         ====================================================================== -->
+    <section class="section" id="skills" tabindex="-1">
+      <div class="container">
+        <div class="section-header cinema-section-header">
+          <div class="eyebrow-row">
+            <span class="eyebrow-rule" aria-hidden="true"></span>
+            <span class="section-tag">02 // SKILL UNIVERSE</span>
+          </div>
+          <h2 class="section-title">Technical Stack &amp; Exploration</h2>
+          <p class="section-subtitle"><em>Core competencies paired with tools and concepts actively practiced in coursework and projects.</em></p>
+        </div>
+
+        <div class="skills-universe-shell glass-card">
+          <div class="skills-tabs-bar" role="tablist" aria-label="Filter skills by track">
+            <button type="button" class="skill-tab-btn active" role="tab" aria-selected="true" data-skill-filter="all">All Skills (11)</button>
+            <button type="button" class="skill-tab-btn" role="tab" aria-selected="false" data-skill-filter="current">Current Skills (6)</button>
+            <button type="button" class="skill-tab-btn" role="tab" aria-selected="false" data-skill-filter="exploring">Also Exploring (5)</button>
+          </div>
+
+          <div class="skills-universe-grid" id="skillsUniverseGrid">
             <!-- Current Skills -->
-            <div class="skills-category">
+            <div class="skills-group-block" data-skill-group="current">
               <h3 class="skills-heading">
-                <svg class="skills-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                <svg class="skills-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
                 <span>Current Skills</span>
               </h3>
               <div class="skills-tags-wrap">
@@ -225,9 +408,9 @@
             </div>
 
             <!-- Also Exploring -->
-            <div class="skills-category">
+            <div class="skills-group-block" data-skill-group="exploring">
               <h3 class="skills-heading">
-                <svg class="skills-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+                <svg class="skills-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
                 <span>Also Exploring</span>
               </h3>
               <div class="skills-tags-wrap">
@@ -253,41 +436,52 @@
                 </div>
               </div>
             </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         6. Projects Section (with Search & Filtering)
+         Section 03: ORIGINALS (Projects Showcase with Rail, Search & Filter)
          ====================================================================== -->
-    <section class="section" id="projects">
+    <section class="section" id="projects" tabindex="-1">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Projects</span>
+        <div class="section-header cinema-section-header">
+          <div class="eyebrow-row">
+            <span class="eyebrow-rule" aria-hidden="true"></span>
+            <span class="section-tag">03 // ORIGINALS</span>
+          </div>
           <h2 class="section-title">Featured Software &amp; Python Projects</h2>
-          <p class="section-subtitle">Full-stack web applications, personal finance analytics platforms, and practical Python CLI utilities.</p>
+          <p class="section-subtitle"><em>Full-stack web applications, personal finance analytics platforms, and practical Python CLI utilities.</em></p>
         </div>
 
-        <!-- Filter & Search Controls -->
+        <!-- Filter, Search & Rail Controls -->
         <div class="projects-controls">
-          <!-- Search Input Box -->
-          <div class="search-wrapper">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="text" id="projectSearchInput" class="search-input" placeholder="Search projects by name, description, or tech..." aria-label="Search projects">
+          <search class="search-wrapper">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="projectSearchInput" class="search-input" placeholder="Search projects or tech stack..." aria-label="Search projects">
             <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="Clear search input">&times;</button>
-          </div>
+          </search>
 
-          <!-- Category Filter Buttons -->
-          <div class="filter-group" role="tablist" aria-label="Filter projects by interface type">
-            <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
-            <button type="button" class="filter-btn" data-filter="cli">CLI Projects</button>
-            <button type="button" class="filter-btn" data-filter="gui">GUI Projects</button>
+          <div class="projects-controls-right">
+            <!-- Category Filter Buttons -->
+            <div class="filter-group" role="tablist" aria-label="Filter projects by interface type">
+              <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
+              <button type="button" class="filter-btn" data-filter="cli">CLI Projects</button>
+              <button type="button" class="filter-btn" data-filter="gui">GUI Projects</button>
+            </div>
+
+            <!-- Rail / Grid Toggle & Arrows -->
+            <div class="rail-controls" aria-label="Project layout controls">
+              <button type="button" class="rail-nav-btn" id="railPrevBtn" aria-label="Scroll projects left" title="Previous projects">&#8249;</button>
+              <button type="button" class="rail-nav-btn" id="railNextBtn" aria-label="Scroll projects right" title="Next projects">&#8250;</button>
+              <button type="button" class="btn btn-glass btn-sm view-mode-btn" id="viewModeToggleBtn" aria-pressed="false">Grid View</button>
+            </div>
           </div>
         </div>
 
-        <!-- Projects Grid -->
-        <div class="projects-grid" id="projectsGrid">
+        <!-- Projects Showcase (Cinema Snap Rail by Default, Expandable to Grid) -->
+        <div class="projects-grid rail" id="projectsGrid">
           <!-- GUI project cards are rendered from configurable metadata in js/script.js -->
           <!-- Project 3: To-Do List -->
           <article class="glass-card project-card" data-type="cli" data-title="To-Do List" data-desc="A command-line application for organizing everyday tasks.">
@@ -381,63 +575,100 @@
 
           <!-- Empty State (No matches found) -->
           <div class="glass-card no-results-state" id="noResultsState">
-            <svg class="no-results-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+            <svg class="no-results-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
             <h3 class="no-results-title">No Projects Found</h3>
             <p class="no-results-desc">No projects match your current search query or filter selection. Try adjusting your search keywords.</p>
-            <button type="button" class="btn btn-primary btn-sm" id="resetFiltersBtn">Reset All Filters</button>
+            <button type="button" class="btn btn-crimson btn-sm" id="resetFiltersBtn">Reset All Filters</button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         10. Stats Section
+         Section 04: Journey & Stats
          ====================================================================== -->
-    <section class="section" id="stats">
+    <section class="section" id="stats" tabindex="-1">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Key Numbers</span>
+        <div class="section-header cinema-section-header">
+          <div class="eyebrow-row">
+            <span class="eyebrow-rule" aria-hidden="true"></span>
+            <span class="section-tag">04 // JOURNEY &amp; METRICS</span>
+          </div>
           <h2 class="section-title">Current Journey at a Glance</h2>
-          <p class="section-subtitle">Real milestones reflecting my ongoing learning path as an engineering student.</p>
+          <p class="section-subtitle"><em>Real milestones reflecting my ongoing learning path as an engineering student.</em></p>
         </div>
 
         <div class="stats-grid">
           <!-- Card 1 -->
           <article class="glass-card stat-card">
-            <div class="stat-number gradient-text">4</div>
+            <div class="stat-number">4</div>
             <div class="stat-label">Python Projects</div>
           </article>
 
           <!-- Card 2 -->
           <article class="glass-card stat-card">
-            <div class="stat-number gradient-text">2nd</div>
+            <div class="stat-number">2nd</div>
             <div class="stat-label">Year of Study</div>
           </article>
 
           <!-- Card 3 -->
           <article class="glass-card stat-card">
-            <div class="stat-number gradient-text">Intermediate</div>
+            <div class="stat-number">Intermediate</div>
             <div class="stat-label">Python Skill Level</div>
           </article>
 
           <!-- Card 4 -->
           <article class="glass-card stat-card">
-            <div class="stat-number gradient-text">CLI + GUI</div>
+            <div class="stat-number">CLI + GUI</div>
             <div class="stat-label">Project Types</div>
           </article>
+        </div>
+
+        <!-- Crimson Vertical Milestones Track (Grounded in Existing Projects) -->
+        <div class="milestones-block">
+          <h3 class="milestones-heading">JOURNEY &amp; MILESTONES.</h3>
+          <ol class="milestones-timeline">
+            <li class="milestone-item">
+              <span class="milestone-dot" aria-hidden="true"></span>
+              <div class="milestone-content glass-card">
+                <span class="milestone-tag">EPISODE 01 &bull; FOUNDATION</span>
+                <h4 class="milestone-title">Coursework &amp; Python CLI Foundations</h4>
+                <p class="milestone-desc">Built practical Python command-line utilities including To-Do List and Password Generator with file persistence, strength checks, and clean menu flows.</p>
+              </div>
+            </li>
+            <li class="milestone-item">
+              <span class="milestone-dot" aria-hidden="true"></span>
+              <div class="milestone-content glass-card">
+                <span class="milestone-tag">EPISODE 02 &bull; FULL-STACK &amp; RBAC</span>
+                <h4 class="milestone-title">Database-Backed Web Systems</h4>
+                <p class="milestone-desc">Engineered Student Management System (Flask, MySQL, RBAC, ReportLab PDFs) and Expense Tracker (Flask, SQLite/Turso, Excel pipelines, recurring budgets).</p>
+              </div>
+            </li>
+            <li class="milestone-item">
+              <span class="milestone-dot" aria-hidden="true"></span>
+              <div class="milestone-content glass-card">
+                <span class="milestone-tag">EPISODE 03 &bull; MODERN FRONTEND &amp; PWA</span>
+                <h4 class="milestone-title">Local-First Analytics with PaisaLens</h4>
+                <p class="milestone-desc">Developed PaisaLens with React, TypeScript, Vite, Tailwind CSS, Redux Toolkit, Dexie.js (IndexedDB), Recharts, and offline PWA capabilities.</p>
+              </div>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         11. Contact Section
+         Section 05: Contact Section (Crimson Corner-Bracket Studio Card)
          ====================================================================== -->
-    <section class="section" id="contact">
+    <section class="section" id="contact" tabindex="-1">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Get In Touch</span>
-          <h2 class="section-title">Let's Connect</h2>
-          <p class="section-subtitle">Feel free to reach out for project feedback, discussions on Python learning, or student collaboration.</p>
+        <div class="section-header cinema-section-header">
+          <div class="eyebrow-row">
+            <span class="eyebrow-rule" aria-hidden="true"></span>
+            <span class="section-tag">05 // LET'S BUILD</span>
+          </div>
+          <h2 class="section-title">Send a Message.</h2>
+          <p class="section-subtitle"><em>Feel free to reach out for project feedback, discussions on Python learning, or student collaboration.</em></p>
         </div>
 
         <div class="contact-grid">
@@ -450,9 +681,9 @@
 
             <div class="contact-methods">
               <!-- Email (mailto link) -->
-              <a href="mailto:bijjamcharan09@gmail.com" class="contact-method-item" title="Send email to Bijjam Charan Kumar Reddy">
+              <a href="mailto:bijjamcharan09@gmail.com" class="contact-method-item" title="Send email to Bijjam Charan Kumar Reddy" data-cursor="EMAIL">
                 <div class="contact-icon-box">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                 </div>
                 <div>
                   <div class="contact-method-label">Direct Email</div>
@@ -461,9 +692,9 @@
               </a>
 
               <!-- GitHub Repositories -->
-              <a href="https://github.com/bijjamcharan09-cyber?tab=repositories" target="_blank" rel="noopener noreferrer" class="contact-method-item" title="GitHub Repositories">
+              <a href="https://github.com/bijjamcharan09-cyber?tab=repositories" target="_blank" rel="noopener noreferrer" class="contact-method-item" title="GitHub Repositories" data-cursor="OPEN">
                 <div class="contact-icon-box">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
                 </div>
                 <div>
                   <div class="contact-method-label">GitHub Repositories</div>
@@ -472,9 +703,9 @@
               </a>
 
               <!-- LinkedIn Profile -->
-              <a href="https://www.linkedin.com/in/charan-kumar-reddy-bijjam-999b5a394/" target="_blank" rel="noopener noreferrer" class="contact-method-item" title="LinkedIn Profile">
+              <a href="https://www.linkedin.com/in/charan-kumar-reddy-bijjam-999b5a394/" target="_blank" rel="noopener noreferrer" class="contact-method-item" title="LinkedIn Profile" data-cursor="OPEN">
                 <div class="contact-icon-box">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
                 </div>
                 <div>
                   <div class="contact-method-label">LinkedIn Profile</div>
@@ -484,42 +715,47 @@
             </div>
           </div>
 
-          <!-- Contact Form with Validation & Honest Backend Notice -->
-          <div class="glass-card contact-form-card">
-            <h3 class="contact-info-title">Send a Message</h3>
+          <!-- Contact Form with Crimson Corner Brackets -->
+          <div class="glass-card contact-form-card bracket-card">
+            <span class="bracket-tl" aria-hidden="true"></span>
+            <span class="bracket-tr" aria-hidden="true"></span>
+            <span class="bracket-bl" aria-hidden="true"></span>
+            <span class="bracket-br" aria-hidden="true"></span>
+
+            <h3 class="contact-info-title">Direct Dispatch</h3>
             <p class="contact-info-desc">Fill out the fields below to compose an inquiry or note.</p>
 
             <form id="portfolioContactForm" novalidate>
               <!-- Name Input -->
               <div class="form-group">
-                <label for="formName" class="form-label">Your Name</label>
-                <input type="text" id="formName" class="form-input" placeholder="e.g. Alex Smith" required>
+                <label for="formName" class="form-label mono-label">// Your Name</label>
+                <input type="text" id="formName" class="form-input" placeholder="e.g. Alex Smith" autocomplete="name" required>
                 <div class="field-error-msg" id="nameError"></div>
               </div>
 
               <!-- Email Input -->
               <div class="form-group">
-                <label for="formEmail" class="form-label">Email Address</label>
-                <input type="email" id="formEmail" class="form-input" placeholder="e.g. alex@example.com" required>
+                <label for="formEmail" class="form-label mono-label">// Email Address</label>
+                <input type="email" id="formEmail" class="form-input" placeholder="e.g. alex@example.com" autocomplete="email" required>
                 <div class="field-error-msg" id="emailError"></div>
               </div>
 
               <!-- Subject Input -->
               <div class="form-group">
-                <label for="formSubject" class="form-label">Subject</label>
-                <input type="text" id="formSubject" class="form-input" placeholder="e.g. Question about Python Expense Tracker" required>
+                <label for="formSubject" class="form-label mono-label">// Subject</label>
+                <input type="text" id="formSubject" class="form-input" placeholder="e.g. Question about PaisaLens or Expense Tracker" required>
                 <div class="field-error-msg" id="subjectError"></div>
               </div>
 
               <!-- Message Textarea -->
               <div class="form-group">
-                <label for="formMessage" class="form-label">Message</label>
+                <label for="formMessage" class="form-label mono-label">// Message</label>
                 <textarea id="formMessage" class="form-textarea" placeholder="Write your message here..." required></textarea>
                 <div class="field-error-msg" id="messageError"></div>
               </div>
 
-              <button type="submit" class="btn btn-primary" style="width: 100%;">
-                <svg class="btn-icon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              <button type="submit" class="btn btn-bone btn-submit-mono">
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
                 <span>Send Message</span>
               </button>
 
@@ -529,8 +765,8 @@
                 This website is a client-side static portfolio without a server backend; messages are not automatically dispatched to a server.
                 To deliver your message immediately, click below to open your preferred email client pre-filled with your message:
                 <div style="margin-top: 12px;">
-                  <a href="#" id="emailClientBtn" class="btn btn-primary btn-sm">
-                    <svg class="btn-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  <a href="#" id="emailClientBtn" class="btn btn-crimson btn-sm">
+                    <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                     <span>Open in Email App</span>
                   </a>
                 </div>
@@ -540,10 +776,31 @@
         </div>
       </div>
     </section>
+
+    <!-- ======================================================================
+         Cinema Outro Banner
+         ====================================================================== -->
+    <section class="section outro-section" id="outro">
+      <div class="outro-ambient-glow" aria-hidden="true"></div>
+      <div class="container outro-container">
+        <span class="mono-eyebrow">END CREDITS</span>
+        <h2 class="outro-title">TO BE CONTINUED&hellip;</h2>
+        <p class="outro-subtitle"><em>Thank you for watching — let's build something practical together.</em></p>
+        <div class="outro-actions">
+          <button type="button" class="btn btn-bone btn-sm" id="replayIntroBtn">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+            <span>Replay Opening</span>
+          </button>
+          <a href="#home" class="btn btn-glass btn-sm">
+            <span>&#8634; Watch Again</span>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ========================================================================
-       8. Demo Code Preview Modal Dialog
+       Demo Code Preview Modal Dialog (Preserved for CLI Projects)
        ======================================================================== -->
   <div class="code-modal-backdrop" id="codeModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle" aria-hidden="true">
     <div class="code-modal">
@@ -554,7 +811,7 @@
         </div>
         <div class="modal-header-actions">
           <button type="button" class="copy-btn" id="modalCopyBtn" title="Copy code snippet to clipboard">
-            <svg class="btn-icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
             <span>Copy Code</span>
           </button>
           <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close code preview modal">&times;</button>
@@ -562,7 +819,7 @@
       </div>
 
       <div class="code-modal-notice">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
         <span><strong>Notice:</strong> This code is a sample demonstration illustrating project structure and logic, not the full proprietary repository.</span>
       </div>
 
@@ -573,7 +830,7 @@
   </div>
 
   <!-- ========================================================================
-       9. GUI Project Details Modal Dialog (Native <dialog>)
+       GUI Project Details Modal Dialog (Native <dialog>)
        ======================================================================== -->
   <dialog class="project-details-dialog" id="projectDetailsDialog" aria-labelledby="detailsDialogTitle">
     <div class="details-dialog-shell">
@@ -617,10 +874,93 @@
   </dialog>
 
   <!-- ========================================================================
+       Full-Screen Cinema Navigation Drawer (<dialog>)
+       ======================================================================== -->
+  <dialog class="nav-drawer-dialog" id="navDrawerDialog" aria-label="Full navigation drawer">
+    <div class="nav-drawer-shell">
+      <div class="nav-drawer-top">
+        <span class="mono-eyebrow">NAVIGATE // PORTFOLIO</span>
+        <button type="button" class="modal-close-btn details-close-btn" id="navDrawerCloseBtn" aria-label="Close navigation menu">&times;</button>
+      </div>
+
+      <nav class="nav-drawer-links" aria-label="Drawer Sections">
+        <a href="#home" class="drawer-link" data-drawer-link><span class="drawer-num">00</span><span>HOME</span></a>
+        <a href="#about" class="drawer-link" data-drawer-link><span class="drawer-num">01</span><span>THE PILOT / ABOUT</span></a>
+        <a href="#skills" class="drawer-link" data-drawer-link><span class="drawer-num">02</span><span>SKILL UNIVERSE</span></a>
+        <a href="#projects" class="drawer-link" data-drawer-link><span class="drawer-num">03</span><span>ORIGINALS / PROJECTS</span></a>
+        <a href="#stats" class="drawer-link" data-drawer-link><span class="drawer-num">04</span><span>JOURNEY &amp; STATS</span></a>
+        <a href="#contact" class="drawer-link" data-drawer-link><span class="drawer-num">05</span><span>LET'S BUILD</span></a>
+      </nav>
+
+      <div class="nav-drawer-footer">
+        <button type="button" class="btn btn-glass btn-sm" id="drawerOpenCmdBtn">
+          <span>Command Palette (Ctrl+K)</span>
+        </button>
+        <div class="nav-drawer-socials">
+          <a href="https://github.com/bijjamcharan09-cyber?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">GitHub</a>
+          <a href="https://www.linkedin.com/in/charan-kumar-reddy-bijjam-999b5a394/" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">LinkedIn</a>
+          <a href="mailto:bijjamcharan09@gmail.com" class="btn btn-crimson btn-sm">Email</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ========================================================================
+       Command Palette Dialog (Ctrl+K)
+       ======================================================================== -->
+  <dialog class="cmd-dialog" id="commandPaletteDialog" aria-labelledby="cmdDialogLabel">
+    <div class="cmd-shell">
+      <div class="cmd-input-row">
+        <svg class="cmd-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <label for="cmdPaletteInput" id="cmdDialogLabel" class="visually-hidden">Command palette search</label>
+        <input type="text" id="cmdPaletteInput" class="cmd-input" placeholder="Type a project, section, or action..." autocomplete="off">
+        <button type="button" class="cmd-esc-btn" id="cmdCloseBtn" aria-label="Close command palette">ESC</button>
+      </div>
+      <div class="cmd-results" id="cmdPaletteResults" role="listbox" aria-label="Command palette options"></div>
+    </div>
+  </dialog>
+
+  <!-- ========================================================================
+       Floating Ask Portfolio Assistant (Grounded in Existing Data)
+       ======================================================================== -->
+  <button type="button" class="assistant-fab" id="assistantFab" aria-label="Ask Portfolio Assistant" aria-haspopup="dialog">
+    <span class="assistant-fab-dot" aria-hidden="true"></span>
+    <span class="assistant-fab-text">Ask Portfolio</span>
+  </button>
+
+  <dialog class="assistant-dialog" id="assistantDialog" aria-labelledby="assistantTitle">
+    <div class="assistant-shell">
+      <div class="assistant-header">
+        <div>
+          <span class="mono-eyebrow">CHARAN'S ASSISTANT &bull; PORTFOLIO DATA</span>
+          <h2 class="assistant-title" id="assistantTitle">Ask About Charan</h2>
+        </div>
+        <button type="button" class="modal-close-btn details-close-btn" id="assistantCloseBtn" aria-label="Close assistant">&times;</button>
+      </div>
+
+      <div class="assistant-prompts" aria-label="Suggested questions">
+        <button type="button" class="assistant-chip" data-ask="Who is Charan?">Who is Charan?</button>
+        <button type="button" class="assistant-chip" data-ask="Tell me about PaisaLens">PaisaLens</button>
+        <button type="button" class="assistant-chip" data-ask="Tell me about Expense Tracker and SMS">Expense Tracker &amp; SMS</button>
+        <button type="button" class="assistant-chip" data-ask="What skills and CLI projects does he have?">Skills &amp; CLI</button>
+        <button type="button" class="assistant-chip" data-ask="How to contact him?">Contact</button>
+      </div>
+
+      <div class="assistant-messages" id="assistantMessages" aria-live="polite"></div>
+
+      <form class="assistant-form" id="assistantForm">
+        <label for="assistantInput" class="visually-hidden">Ask a question about Charan's portfolio</label>
+        <input type="text" id="assistantInput" class="form-input assistant-input" placeholder="Ask about projects, skills, or contact...">
+        <button type="submit" class="btn btn-crimson btn-sm">Ask</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ========================================================================
        Back to Top Button
        ======================================================================== -->
   <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Scroll back to top of page" title="Back to top">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
   </button>
 
   <!-- ========================================================================
@@ -630,21 +970,21 @@
     <div class="container footer-container">
       <div class="footer-brand-wrap">
         <div class="footer-name">Bijjam Charan Kumar Reddy</div>
-        <div class="footer-note">Second-Year Student &bull; Intermediate Python Skills</div>
+        <div class="footer-note">Second-Year Student &bull; Intermediate Python Skills &bull; Full-Stack &amp; CLI Projects</div>
       </div>
 
       <div class="footer-socials">
         <!-- GitHub Link -->
         <a href="https://github.com/bijjamcharan09-cyber?tab=repositories" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="GitHub Repositories" title="GitHub">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
         </a>
         <!-- LinkedIn Link -->
         <a href="https://www.linkedin.com/in/charan-kumar-reddy-bijjam-999b5a394/" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="LinkedIn Profile" title="LinkedIn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
         </a>
         <!-- Direct Email -->
         <a href="mailto:bijjamcharan09@gmail.com" class="footer-icon-link" aria-label="Direct Email" title="Email">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
         </a>
       </div>
     </div>
